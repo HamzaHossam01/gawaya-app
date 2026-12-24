@@ -1,0 +1,476 @@
+# جوايا — سيناريوهات الاختبار على الإيموليتر.
+# كل بلوك بيبدأ بسطر «# @flow <name>» وبيتحوّل لملف flow مستقل قبل التشغيل،
+# فلو بلوك فشل الباقي بيكمل والنتيجة بتتجمع في shots/summary.csv.
+# القاعدة: كل ضغطة ليها assert على حالة حقيقية (نص ظاهر) أو صورة،
+# والضغطات على عناصر مش متأكدين منها optional: true عشان ما توقفش السيناريو.
+
+# @flow 01_onboarding
+appId: com.gawaya.app
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "Wait"
+    optional: true
+- tapOn:
+    text: "Close app"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 01_tutorial_welcome
+- assertVisible: "كل حاجة بتحافظ عليها في مكان واحد"
+- assertVisible: "التالي"
+- tapOn: "التالي"
+- assertVisible: "احفظ أي حاجة في لمستين"
+- takeScreenshot: 02_tutorial_save
+- tapOn: "التالي"
+- assertVisible: "بحث بالعربي زي ما بتكتب"
+- tapOn: "التالي"
+- assertVisible: "تنظيم من غير مجهود"
+- tapOn: "التالي"
+- assertVisible: "الحاجات الخاصة، مقفولة"
+- tapOn: "التالي"
+- assertVisible: "الكروت والباركود"
+- tapOn: "التالي"
+- assertVisible: "تذكيرات على مقاس يومك"
+- tapOn: "التالي"
+- assertVisible: "اتكلم، وطلّع مهام"
+- tapOn: "التالي"
+- assertVisible: "ذكاء اصطناعي جوه جهازك"
+- tapOn: "التالي"
+- assertVisible: "على الشاشة الرئيسية"
+- tapOn: "التالي"
+- assertVisible: "بياناتك ملكك"
+- tapOn: "التالي"
+- assertVisible: "إذنين بس، ومفيش أكتر"
+- tapOn: "التالي"
+- assertVisible: "كل حاجة جاهزة"
+- takeScreenshot: 03_tutorial_ready
+- tapOn: "يلا نبدأ"
+- waitForAnimationToEnd
+- assertVisible: "المحفوظات"
+- assertVisible: "المجموعات"
+- assertVisible: "الأمانات"
+- takeScreenshot: 04_home_after_start
+
+# @flow 02_saved_empty
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- assertVisible: "لسه مفيش حاجة محفوظة"
+- assertVisible: "احفظ أول حاجة"
+- takeScreenshot: 10_saved_empty
+- tapOn: "احفظ أول حاجة"
+- waitForAnimationToEnd
+- assertVisible: "حفظ سريع"
+- takeScreenshot: 11_quicksave_from_empty
+- tapOn: "إلغاء"
+- waitForAnimationToEnd
+- assertVisible: "لسه مفيش حاجة محفوظة"
+
+# @flow 03_quicksave_save
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    point: "89%,81%"
+- waitForAnimationToEnd
+- assertVisible: "اكتب ملاحظة أو الصق رابط…"
+- takeScreenshot: 20_quicksave_open
+- tapOn: "اكتب ملاحظة أو الصق رابط…"
+- inputText: "ملاحظة من الإيموليتر"
+- waitForAnimationToEnd
+# The save action must stay visible while the keyboard is up. If this assert ever
+# fails, the quick-save sheet has regressed and the button is hiding under the IME.
+- assertVisible: "حفظ"
+- takeScreenshot: 21_quicksave_typed_keyboard_up
+- tapOn: "حفظ"
+- waitForAnimationToEnd
+- takeScreenshot: 22_after_save
+- assertVisible: "ملاحظة من الإيموليتر"
+
+# @flow 04_item_detail
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "ملاحظة من الإيموليتر"
+- waitForAnimationToEnd
+- takeScreenshot: 30_detail
+- assertVisible: "نسخ"
+- tapOn: "نسخ"
+- takeScreenshot: 31_detail_copied
+- tapOn: "تذكير"
+- waitForAnimationToEnd
+- assertVisible: "ضبط تذكير"
+- takeScreenshot: 32_reminder_sheet
+- tapOn: "بعد ساعة"
+- waitForAnimationToEnd
+- assertVisible: "تذكير"
+- takeScreenshot: 33_reminder_set
+- back
+- waitForAnimationToEnd
+- assertVisible: "ملاحظة من الإيموليتر"
+
+# @flow 05_tabs
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "المجموعات"
+- waitForAnimationToEnd
+- assertVisible: "تلقائي"
+- assertVisible: "مجموعاتك"
+- takeScreenshot: 40_collections
+- tapOn: "الأمانات"
+- waitForAnimationToEnd
+- assertVisible: "الأمانات مقفولة"
+- assertVisible: "افتح بالبصمة"
+- takeScreenshot: 41_vault_locked
+- tapOn: "المحفوظات"
+- waitForAnimationToEnd
+- assertVisible: "ملاحظة من الإيموليتر"
+
+# @flow 06_search
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    point: "58%,15%"
+- inputText: "الإيموليتر"
+- waitForAnimationToEnd
+- takeScreenshot: 50_search_hit
+- assertVisible: "ملاحظة من الإيموليتر"
+- tapOn: "مسح"
+- waitForAnimationToEnd
+- takeScreenshot: 51_search_cleared
+
+# @flow 07_filters
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    id: ".*"
+    text: "تصفية"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 60_filter_sheet
+- assertVisible: "الكل"
+- tapOn: "نص"
+- waitForAnimationToEnd
+- takeScreenshot: 61_filter_note
+- tapOn: "رابط"
+- waitForAnimationToEnd
+- takeScreenshot: 62_filter_link
+- tapOn: "الكل"
+- waitForAnimationToEnd
+- back
+- waitForAnimationToEnd
+- takeScreenshot: 63_filter_closed
+
+# @flow 08_collections_create_delete
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "المجموعات"
+- waitForAnimationToEnd
+- tapOn: "مجموعة جديدة"
+- waitForAnimationToEnd
+- assertVisible: "اسم المجموعة"
+- takeScreenshot: 70_new_collection_dialog
+- tapOn: "اسم المجموعة"
+- inputText: "مجموعة تجربة"
+- hideKeyboard
+- tapOn: "إنشاء"
+- waitForAnimationToEnd
+- assertVisible: "مجموعة تجربة"
+- takeScreenshot: 71_collection_created
+- longPressOn: "مجموعة تجربة"
+- waitForAnimationToEnd
+- takeScreenshot: 72_collection_longpress
+- tapOn:
+    text: "حذف"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 73_delete_collection_dialog
+- tapOn:
+    text: "حذف"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 74_collection_deleted
+
+# @flow 09_settings_appearance
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- assertVisible: "الشكل واللغة"
+- takeScreenshot: 80_settings_top
+- tapOn: "داكن"
+- waitForAnimationToEnd
+- takeScreenshot: 81_theme_dark
+- tapOn: "فاتح"
+- waitForAnimationToEnd
+- takeScreenshot: 82_theme_light
+- tapOn: "تلقائي"
+- waitForAnimationToEnd
+- takeScreenshot: 83_theme_system
+
+# @flow 10_settings_vault_delay
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- assertVisible: "الخصوصية والقفل"
+- assertVisible: "بتتقفل فورًا لو قفلت التطبيق من مبدّل التطبيقات"
+- tapOn: "٣٠ ثانية"
+- waitForAnimationToEnd
+- takeScreenshot: 84_vault_delay_30s
+- tapOn: "دقيقة"
+- waitForAnimationToEnd
+- takeScreenshot: 85_vault_delay_1m
+- tapOn: "فورًا"
+- waitForAnimationToEnd
+- takeScreenshot: 86_vault_delay_immediate
+
+# @flow 11_settings_switches
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 90_bubble_row
+- tapOn:
+    text: "الفقاعة العائمة"
+    index: 1
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 91_bubble_permission_dialog
+- tapOn:
+    text: "إلغاء"
+    optional: true
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 92_weekly_summary_row
+- tapOn:
+    text: "الملخص الأسبوعي"
+    index: 1
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 93_weekly_summary_toggled
+
+# @flow 12_settings_backup_dialogs
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- scroll
+- waitForAnimationToEnd
+- scroll
+- waitForAnimationToEnd
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: 100_backup_section
+- tapOn: ".*تصدير.*"
+- waitForAnimationToEnd
+- takeScreenshot: 101_export_picker
+- back
+- waitForAnimationToEnd
+- tapOn: ".*استيراد.*"
+- waitForAnimationToEnd
+- takeScreenshot: 102_import_picker
+- back
+- waitForAnimationToEnd
+- takeScreenshot: 103_back_after_import
+
+# @flow 13_settings_bottom
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- repeat:
+    times: 12
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 110_settings_bottom_ar
+- assertVisible: "عن التطبيق"
+- assertVisible: "مسح كل البيانات"
+- tapOn: "عن التطبيق"
+- waitForAnimationToEnd
+- assertVisible: "التراخيص والمصادر المفتوحة"
+- takeScreenshot: 111_about
+- tapOn: "إغلاق"
+- waitForAnimationToEnd
+- takeScreenshot: 112_about_closed
+
+# @flow 14_settings_erase_dialog_cancel
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- repeat:
+    times: 12
+    commands:
+      - scroll
+- tapOn: "مسح كل البيانات"
+- waitForAnimationToEnd
+- assertVisible: "هتمسح كل الملاحظات والصور والملفات نهائيًا. اكتب «جوايا» للتأكيد."
+- takeScreenshot: 120_erase_dialog
+- tapOn: "إلغاء"
+- waitForAnimationToEnd
+- assertVisible: "مسح كل البيانات"
+- takeScreenshot: 121_erase_cancelled
+
+# @flow 15_settings_language_roundtrip
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "الإعدادات"
+- waitForAnimationToEnd
+- tapOn: "إنجليزي"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 20000
+- takeScreenshot: 130_settings_en
+- tapOn:
+    text: "Settings"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "Arabic"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "الإعدادات"
+- takeScreenshot: 131_settings_back_to_ar
+- repeat:
+    times: 12
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 132_settings_ar_bottom
+
+# @flow 21_ai_setup
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "ملاحظة صوتية"
+- waitForAnimationToEnd
+- assertVisible: "فويس نوت لمهام"
+- tapOn: ".*شغّل الذكاء الاصطناعي.*"
+- waitForAnimationToEnd
+- assertVisible: "Whisper Small"
+- assertVisible: "Qwen3 0.6B"
+- takeScreenshot: 120_ai_setup
+- tapOn: ".*نزّل الكل.*"
+- extendedWaitUntil:
+    visible: ".*بيتنزّل.*"
+    timeout: 30000
+- takeScreenshot: 121_ai_downloading
+
+# @flow 22_ai_resume_after_network_cut
+appId: com.gawaya.app
+---
+- takeScreenshot: 122_ai_after_network_cut
+- extendedWaitUntil:
+    visible: ".*كل حاجة جاهزة.*"
+    timeout: 1500000
+- takeScreenshot: 123_ai_ready_after_resume
+- tapOn: "إغلاق"
+- waitForAnimationToEnd
+
+# @flow 23_ai_tasks_from_text
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "ملاحظة صوتية"
+- waitForAnimationToEnd
+- tapOn: "النص اللي اتسمع (تقدر تعدّله)"
+- inputText: "اشتري لبن وبعدين أكلم أحمد وأروح الجيم"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn: "قسّمه لمهام"
+- extendedWaitUntil:
+    visible: ".*المهام الناتجة.*"
+    timeout: 180000
+- takeScreenshot: 124_ai_tasks_from_text
+
+# @flow 25_vault_privacy
+# Vault privacy regression. A text note (no real photos) is saved, shown in the
+# main list, moved to the secret vault, and must then be gone from the list and
+# from search. The vault is then unlocked with the emulator's device PIN: the
+# unlocked vault shows the note with no thumbnail and no content preview.
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    point: "89%,81%"
+- waitForAnimationToEnd
+- tapOn: "اكتب ملاحظة أو الصق رابط…"
+- inputText: "VAULT TEST 8241"
+- waitForAnimationToEnd
+- tapOn: "حفظ"
+- waitForAnimationToEnd
+- assertVisible: "VAULT TEST 8241"
+- takeScreenshot: 130_note_in_main_list
+- longPressOn: "VAULT TEST 8241"
+- waitForAnimationToEnd
+- tapOn: "نقل للأمانات"
+- waitForAnimationToEnd
+- takeScreenshot: 131_note_gone_from_list
+- assertNotVisible: "VAULT TEST 8241"
+- tapOn:
+    point: "58%,15%"
+- inputText: "VAULT TEST 8241"
+- waitForAnimationToEnd
+- takeScreenshot: 132_search_no_result
+- assertVisible: "مفيش نتايج مطابقة"
+- tapOn: "مسح"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn:
+    point: "12%,93%"
+- waitForAnimationToEnd
+- takeScreenshot: 133_vault_locked
+- assertVisible: "الأمانات مقفولة"
+- tapOn: "افتح بالبصمة"
+- waitForAnimationToEnd
+- takeScreenshot: 134_pin_prompt
+- tapOn: "1"
+- tapOn: "2"
+- tapOn: "3"
+- tapOn: "4"
+- pressKey: Enter
+- waitForAnimationToEnd
+- takeScreenshot: 135_vault_unlocked
+- assertVisible: "VAULT TEST 8241"

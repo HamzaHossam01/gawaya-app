@@ -1,0 +1,37 @@
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    text: "الإعدادات"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 10_settings_top_ar
+- repeat:
+    times: 10
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 11_settings_bottom_ar
+- back
+- waitForAnimationToEnd
+- tapOn:
+    text: "الإعدادات"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "داكن"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 12_settings_dark_ar
+- tapOn:
+    text: "إنجليزي"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 13_settings_english
+- repeat:
+    times: 10
+    commands:
+      - scroll
+- waitForAnimationToEnd
+- takeScreenshot: 14_settings_english_bottom

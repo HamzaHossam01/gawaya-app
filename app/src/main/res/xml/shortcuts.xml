@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher long-press shortcuts. Each intent opens Gawaya straight on the right screen. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="quick_save"
+        android:enabled="true"
+        android:icon="@drawable/ic_add_outlined"
+        android:shortcutShortLabel="@string/shortcut_new_short"
+        android:shortcutLongLabel="@string/shortcut_new_long">
+        <intent
+            android:action="com.gawaya.app.action.QUICK_SAVE"
+            android:targetPackage="com.gawaya.app"
+            android:targetClass="com.example.gawaya.quicksave.QuickSaveActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="vault"
+        android:enabled="true"
+        android:icon="@drawable/ic_lock_outlined"
+        android:shortcutShortLabel="@string/shortcut_vault_short"
+        android:shortcutLongLabel="@string/shortcut_vault_long">
+        <intent
+            android:action="com.gawaya.app.action.OPEN_VAULT"
+            android:targetPackage="com.gawaya.app"
+            android:targetClass="com.example.MainActivity">
+            <extra
+                android:name="extra_open_tab"
+                android:value="vault" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="this_week"
+        android:enabled="true"
+        android:icon="@drawable/ic_schedule_outlined"
+        android:shortcutShortLabel="@string/shortcut_last_week_short"
+        android:shortcutLongLabel="@string/shortcut_last_week_long">
+        <intent
+            android:action="com.gawaya.app.action.OPEN_THIS_WEEK"
+            android:targetPackage="com.gawaya.app"
+            android:targetClass="com.example.MainActivity">
+            <extra
+                android:name="extra_filter_last_week"
+                android:value="true" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="collections"
+        android:enabled="true"
+        android:icon="@drawable/ic_folder_open_outlined"
+        android:shortcutShortLabel="@string/tab_collections"
+        android:shortcutLongLabel="@string/tab_collections">
+        <intent
+            android:action="com.gawaya.app.action.OPEN_COLLECTIONS"
+            android:targetPackage="com.gawaya.app"
+            android:targetClass="com.example.MainActivity">
+            <extra
+                android:name="extra_open_tab"
+                android:value="collections" />
+        </intent>
+    </shortcut>
+
+</shortcuts>

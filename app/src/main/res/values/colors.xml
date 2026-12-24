@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gawaya_bg">#F6F3EC</color>
+    <color name="gawaya_surface">#FCFAF4</color>
+    <color name="gawaya_primary">#3D4B2F</color>
+    <color name="gawaya_on_primary">#F6F3EC</color>
+    <color name="gawaya_text_secondary">#6E6A5E</color>
+    <color name="gawaya_divider">#E3DDCE</color>
+</resources>

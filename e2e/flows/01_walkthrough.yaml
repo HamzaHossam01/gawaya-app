@@ -1,0 +1,41 @@
+appId: com.gawaya.app
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- takeScreenshot: 01_onboarding_ar
+- tapOn:
+    text: "ابدأ"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 02_saved_empty_ar
+- tapOn:
+    text: "المجموعات"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 03_collections_ar
+- tapOn:
+    text: "الأمانات"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 04_vault_ar
+- tapOn:
+    text: "المحفوظات"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "حفظ سريع"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 05_quicksave_ar
+- tapOn:
+    text: "اكتب ملاحظة أو الصق رابط…"
+    optional: true
+- inputText: "اختبار من الإيموليتر"
+- waitForAnimationToEnd
+- takeScreenshot: 06_quicksave_typed_ar
+- tapOn:
+    text: "إلغاء"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 07_after_cancel_ar

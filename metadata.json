@@ -1,0 +1,6 @@
+{
+  "name": "جوايا",
+  "description": "ذاكرة شخصية أوفلاين بالكامل لحفظ الملاحظات والروابط والصور والملفات مع بحث ذكي وأمانات وتذكيرات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

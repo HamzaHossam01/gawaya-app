@@ -1,0 +1,376 @@
+<resources>
+    <string name="app_name">Gawaya</string>
+    <string name="app_latin_name">Gawaya</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_saved">Saved</string>
+    <string name="tab_collections">Collections</string>
+    <string name="tab_vault">Vault</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_line_1">Notes, links, and photos in one place on your device</string>
+    <string name="onboarding_line_2">No account, and nothing ever leaves your phone</string>
+    <string name="onboarding_language_label">Language</string>
+    <string name="onboarding_lang_ar">Arabic</string>
+    <string name="onboarding_lang_en">English</string>
+    <string name="onboarding_permissions_title">Permissions you may need</string>
+    <string name="onboarding_perm_notifications">Notifications: only for reminders</string>
+    <string name="onboarding_perm_biometric">Biometrics or screen lock: to lock the Vault</string>
+    <string name="onboarding_perm_overlay">Display over apps: only if you turn on the floating bubble</string>
+    <string name="onboarding_start">Start</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_open">Open</string>
+    <string name="action_collection">Collection</string>
+    <string name="action_reminder">Reminder</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_unarchive">Unarchive</string>
+    <string name="action_move_to_vault">Move to Vault</string>
+    <string name="action_remove_from_vault">Remove from Vault</string>
+    <string name="action_filter">Filter</string>
+    <string name="action_clear_filter">Clear</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_create">Create</string>
+    <string name="action_paste_link">Paste link: %1$s</string>
+    <string name="action_import_photos">Import photos</string>
+    <string name="action_take_photo">Camera</string>
+    <string name="action_pick_file">Pick file</string>
+    <string name="action_clear_reminder">Clear reminder</string>
+
+    <!-- Search & Filters -->
+    <string name="search_hint">Search Gawaya…</string>
+    <string name="filter_all">All</string>
+    <string name="type_note">Note</string>
+    <string name="type_link">Link</string>
+    <string name="type_image">Image</string>
+    <string name="type_video">Video</string>
+    <string name="type_file">File</string>
+    <string name="period_any">Any time</string>
+    <string name="period_week">Last week</string>
+    <string name="period_month">Last month</string>
+    <string name="period_year">Last year</string>
+
+    <!-- Empty States -->
+    <string name="empty_saved">Nothing saved yet</string>
+    <string name="empty_saved_action">Save first item</string>
+    <string name="empty_search">No matching results</string>
+    <string name="empty_search_action">Clear search</string>
+    <string name="empty_collection">This collection is empty</string>
+    <string name="empty_collection_action">Back to collections</string>
+    <string name="empty_vault">Vault is empty</string>
+    <string name="empty_vault_action">Save to vault</string>
+    <string name="empty_archive">Archive is empty</string>
+    <string name="empty_trash">Recycle bin is empty</string>
+    <string name="empty_custom_collections">No custom collections yet</string>
+
+    <!-- Quick Save -->
+    <string name="quick_save_title">Quick Save</string>
+    <string name="quick_save_content_hint">Write a note or paste a link…</string>
+    <string name="quick_save_title_hint">Title (optional)</string>
+    <string name="quick_save_tags_hint">Comma-separated tags</string>
+    <string name="quick_save_private">Save to Vault</string>
+    <string name="quick_save_saved">Saved</string>
+    <string name="quick_save_multiple_count">%1$d items ready to save</string>
+    <string name="quick_save_empty_error">Write something or pick a file first</string>
+    <string name="no_collection">No collection</string>
+
+    <!-- Item Detail -->
+    <string name="detail_copied">Copied</string>
+    <string name="detail_ocr_label">Extracted text</string>
+    <string name="detail_tags_label">Tags</string>
+    <string name="detail_reminder_label">Reminder</string>
+    <string name="detail_file_size">Size: %1$s</string>
+    <string name="detail_deleted_msg">Moved to recycle bin</string>
+    <string name="detail_archived_msg">Archived</string>
+    <string name="detail_unarchived_msg">Restored from archive</string>
+    <string name="detail_vault_added">Moved to Vault</string>
+    <string name="detail_vault_removed">Removed from Vault</string>
+    <string name="detail_open_error">No app can open this file</string>
+    <string name="detail_edit_title">Edit</string>
+    <string name="detail_archived_badge">Archived</string>
+    <string name="detail_private_badge">Private</string>
+
+    <!-- Collections -->
+    <string name="collections_auto_header">Automatic</string>
+    <string name="collections_custom_header">Your Collections</string>
+    <string name="collections_uncategorized">Uncategorized</string>
+    <string name="collections_last_week">Last week</string>
+    <string name="collections_images">Images</string>
+    <string name="collections_links">Links</string>
+    <string name="collections_archive">Archive</string>
+    <string name="collections_trash">Recycle bin</string>
+    <string name="collections_new">New collection</string>
+    <string name="collections_name_hint">Collection name</string>
+    <string name="collections_count">%1$d</string>
+    <string name="collections_delete_title">Delete collection</string>
+    <string name="collections_delete_msg">Items will stay safe under Uncategorized.</string>
+
+    <!-- Multi-select -->
+    <string name="selected_count">%1$d selected</string>
+
+    <!-- Vault -->
+    <string name="vault_locked_title">Vault is locked</string>
+    <string name="vault_unlock_btn">Unlock with biometrics</string>
+    <string name="vault_prompt_title">Unlock Vault</string>
+    <string name="vault_prompt_subtitle">Verify your identity to view private items</string>
+    <string name="vault_lock_now">Lock</string>
+    <string name="vault_auth_unavailable">No biometrics or screen lock configured on this device</string>
+    <string name="vault_auth_failed">Could not verify identity</string>
+
+    <!-- Reminders -->
+    <string name="notification_channel_name">Gawaya</string>
+    <string name="notification_channel_desc">Reminders for items saved in Gawaya</string>
+    <string name="reminder_title">Set reminder</string>
+    <string name="reminder_in_1_hour">In 1 hour</string>
+    <string name="reminder_tomorrow_morning">Tomorrow morning</string>
+    <string name="reminder_next_week">Next week</string>
+    <string name="reminder_repeat_label">Repeat</string>
+    <string name="repeat_none">Once</string>
+    <string name="repeat_daily">Daily</string>
+    <string name="repeat_weekly">Weekly</string>
+    <string name="repeat_monthly">Monthly</string>
+    <string name="reminder_snooze_10">Snooze 10 min</string>
+    <string name="reminder_permission_needed">Notification permission is needed for reminders</string>
+
+    <!-- Relative Time -->
+    <string name="time_now">Now</string>
+    <string name="time_minutes">%1$dm ago</string>
+    <string name="time_hours">%1$dh ago</string>
+    <string name="time_yesterday">Yesterday</string>
+    <string name="time_days">%1$dd ago</string>
+
+    <!-- Floating Bubble & Widget -->
+    <string name="bubble_title">Floating bubble</string>
+    <string name="bubble_desc">Save copied links in one tap over any app</string>
+    <string name="bubble_permission_title">Display over other apps</string>
+    <string name="bubble_permission_msg">To show the bubble, allow Gawaya to display over other apps. You can turn it off anytime, and nothing is ever sent to any server.</string>
+    <string name="bubble_permission_grant">Open settings</string>
+    <string name="bubble_saved_toast">Saved to Gawaya</string>
+    <string name="bubble_empty_toast">Clipboard is empty</string>
+    <string name="bubble_notification_text">Floating bubble is active</string>
+    <string name="bubble_dismiss_label">Drag here to close</string>
+    <string name="widget_hint">Quick save note or link…</string>
+    <string name="widget_description">Quickly save a note or link into Gawaya</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_backup">Backup &amp; Export</string>
+    <string name="settings_export">Export Gawaya file</string>
+    <string name="settings_import">Import Gawaya file</string>
+    <string name="settings_auto_backup">Daily auto backup</string>
+    <string name="settings_auto_backup_desc">Saves an automatic daily backup in a folder of your choice</string>
+    <string name="settings_auto_backup_off">Off</string>
+    <string name="settings_auto_backup_last">Last backup: %1$s</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_reminders_enabled">Notifications active</string>
+    <string name="settings_reminders_disabled">Notifications off</string>
+    <string name="settings_reminders_active_count">%1$d active reminders</string>
+    <string name="settings_storage">Storage used</string>
+    <string name="settings_storage_breakdown">Data: %1$s — Files: %2$s</string>
+    <string name="settings_trash">Recycle bin (%1$d)</string>
+    <string name="settings_trash_note">Items are permanently deleted after 30 days</string>
+    <string name="settings_empty_trash">Empty bin</string>
+    <string name="settings_erase_all">Erase all data</string>
+    <string name="settings_erase_title">Erase all data</string>
+    <string name="settings_erase_msg">This permanently deletes all notes, photos, and files. Type “%1$s” to confirm.</string>
+    <string name="settings_erase_confirm_word">Gawaya</string>
+    <string name="settings_erase_done">Everything erased</string>
+    <string name="settings_about">About</string>
+
+    <!-- Backup Password Dialog -->
+    <string name="backup_encrypt_title">Encrypt backup</string>
+    <string name="backup_encrypt_hint">Password (optional)</string>
+    <string name="backup_decrypt_title">Password protected file</string>
+    <string name="backup_decrypt_hint">Enter backup password</string>
+    <string name="backup_export_done">Backup exported successfully</string>
+    <string name="backup_import_done">Imported %1$d new items and skipped %2$d duplicates</string>
+    <string name="backup_wrong_password">Wrong password or corrupted file</string>
+    <string name="backup_error">Something went wrong during export</string>
+    <string name="backup_continue">Continue</string>
+
+    <!-- About -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_desc">Your personal space to keep and organize notes, links, and photos on your device only, without an account or internet.</string>
+
+    <!-- First-time Hints (Short, natural, single line) -->
+    <string name="hint_search">Type any word and search will find it regardless of spelling or accents.</string>
+    <string name="hint_multiselect">Long-press any item to select multiple items at once.</string>
+    <string name="hint_vault">Vault items stay hidden from search and home until you unlock.</string>
+    <string name="hint_backup">Export a single backup of all your notes and media anytime from Settings.</string>
+    <string name="hint_bubble">The floating bubble is off by default; turn it on in Settings to save links fast.</string>
+
+    <!-- Hardening Error Messages -->
+    <string name="error_storage_full">Not enough storage space to save</string>
+    <string name="error_camera_permission">Camera permission is needed to take a photo</string>
+    <string name="error_camera_unavailable">Camera is currently unavailable on this device</string>
+    <string name="error_file_save_failed">Could not save the file, please try again</string>
+    <string name="error_share_read_failed">Could not open the shared file</string>
+    <string name="error_backup_too_large">Backup file is too large for memory, free up space</string>
+
+    <!-- Batch 3: Search, Grouping, Quick Save, Vault, Reminders, Import Preview -->
+    <string name="search_recent_header">Recent searches</string>
+    <string name="search_clear_recent">Clear</string>
+    <string name="match_title">Title</string>
+    <string name="match_content">Text</string>
+    <string name="match_image_ocr">Image</string>
+    <string name="match_link">Link</string>
+    <string name="match_file">File</string>
+    <string name="match_tags">Tags</string>
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_last_week">Last week</string>
+    <string name="date_older">Older</string>
+    <string name="quick_save_duplicate_link">This link is already saved</string>
+    <string name="action_undo">Undo</string>
+    <string name="save_undone">Save undone</string>
+    <string name="vault_fallback_device_lock">Use device screen lock if biometrics is unavailable</string>
+    <string name="reminder_done_action">Done</string>
+    <string name="settings_open_notif_settings">Open notification settings</string>
+    <string name="settings_notif_warning">Notifications are off; enable them to receive reminders</string>
+    <string name="import_preview_title">Import backup</string>
+    <string name="import_preview_msg">Adding %1$d new items and skipping %2$d duplicates. Continue?</string>
+    <string name="import_preview_confirm">Import</string>
+    <string name="import_corrupt_file">File is corrupted or not a valid Gawaya backup</string>
+    <string name="detail_zoom_hint">Pinch to zoom, or double tap to reset</string>
+
+    <!-- Batch 4: Vault Lock Delay & Open-Source Licenses -->
+    <string name="settings_vault_lock_delay">Vault auto-lock in background</string>
+    <string name="vault_lock_immediate">Immediately</string>
+    <string name="vault_lock_30s">30 seconds</string>
+    <string name="vault_lock_1m">1 minute</string>
+    <string name="settings_vault_lock_note">Always locks immediately if closed from Recents</string>
+    <string name="about_licenses_title">Open-source licenses</string>
+    <string name="about_licenses_body">• IBM Plex Sans Arabic — SIL Open Font License 1.1\n• Amiri — SIL Open Font License 1.1\n• Tesseract4Android / Tesseract OCR — Apache License 2.0\n• Arabic &amp; English OCR data (ara + eng from tessdata_fast) — Apache License 2.0</string>
+
+    <!-- Batch 5: Daily Speed Additions -->
+    <string name="ocr_copy_text">Copy text</string>
+    <string name="link_kind_youtube">YouTube</string>
+    <string name="link_kind_instagram">Instagram</string>
+    <string name="link_kind_pdf">Document</string>
+    <string name="link_kind_website">Website</string>
+    <string name="qs_tile_label">Save to Gawaya</string>
+    <string name="qs_tile_disabled_toast">Enable the Quick Settings tile in Gawaya Settings first</string>
+    <string name="settings_qs_tile_title">Quick Settings tile</string>
+    <string name="settings_qs_tile_desc">A tile in Quick Settings that saves your clipboard in one tap</string>
+    <string name="settings_qs_tile_add_btn">Add to panel</string>
+    <string name="settings_qs_tile_add_hint">If not added automatically, pull down Quick Settings and edit tiles to add “Save to Gawaya”.</string>
+    <string name="settings_weekly_summary_title">Weekly summary</string>
+    <string name="settings_weekly_summary_desc">Local notification once a week showing how many items you saved</string>
+    <string name="weekly_summary_title">Your weekly summary</string>
+    <string name="weekly_summary_body">You saved %1$d items this week</string>
+    <string name="action_export_md">Export Markdown</string>
+    <string name="export_md_done">Markdown file exported</string>
+    <string name="export_md_error">Could not export Markdown file</string>
+
+    <!-- Batch 11: Complete Feature Hints, About Promise & Debug Sample Data -->
+    <string name="about_offline_pill" formatted="false">100% on-device · No account · No internet</string>
+    <string name="hint_collections">Smart collections organize themselves, and you can create custom ones here.</string>
+    <string name="hint_detail">Long-press any line to select and copy, or set a reminder below.</string>
+    <string name="hint_quicksave">Write a note, paste a link, or add photos — search reads any text inside.</string>
+    <string name="hint_qs_tile">The tile saves your clipboard in one tap from Quick Settings.</string>
+    <string name="settings_debug_section">Testing tools</string>
+    <string name="settings_seed_debug_title">Sample data</string>
+    <string name="settings_seed_debug_desc">Add 5 items to test all screens</string>
+    <string name="settings_seed_debug_done">Added 5 sample items</string>
+
+    <!-- Card Wallet -->
+    <string name="tab_cards">Cards</string>
+    <string name="cards_title">Cards</string>
+    <string name="cards_empty_title">No cards saved yet</string>
+    <string name="cards_empty_desc">Store front and back photos plus a scannable barcode or QR code right on your device.</string>
+    <string name="cards_add_btn">Add card</string>
+    <string name="cards_edit_title">Edit card</string>
+    <string name="cards_new_title">New card</string>
+    <string name="card_name_label">Card name</string>
+    <string name="card_code_label">Card number or text</string>
+    <string name="card_type_label">Card type</string>
+    <string name="card_type_bank">Bank</string>
+    <string name="card_type_transit">Transit</string>
+    <string name="card_type_membership">Member</string>
+    <string name="card_type_gift">Gift</string>
+    <string name="card_format_label">Code format</string>
+    <string name="card_format_code128">Code 128</string>
+    <string name="card_format_qr">QR Code</string>
+    <string name="card_front_photo">Front photo</string>
+    <string name="card_back_photo">Back photo</string>
+    <string name="card_pick_photo">Pick photo</string>
+    <string name="card_replace_photo">Change</string>
+    <string name="card_remove_photo">Remove</string>
+    <string name="card_save_btn">Save card</string>
+    <string name="card_delete_btn">Delete card</string>
+    <string name="card_delete_confirm">Delete this card permanently?</string>
+    <string name="card_expand_barcode">Fullscreen max brightness</string>
+    <string name="card_fullscreen_hint">Tap anywhere to close and restore screen brightness</string>
+    <string name="card_code128_ascii_warning">Code 128 supports ASCII digits and letters only. Switch to QR Code for Arabic text.</string>
+    <string name="card_barcode_error">Could not generate a code from this text</string>
+    <string name="card_validation_error">Enter both a card name and code text first</string>
+    <string name="card_saved_toast">Card saved</string>
+    <string name="card_no_photo">No photo</string>
+    <string name="card_close_fullscreen">Close</string>
+
+    <!-- Voice Note to Tasks -->
+    <string name="voice_btn_label">Voice note</string>
+    <string name="voice_sheet_title">Voice note to tasks</string>
+    <string name="voice_start_btn">Start speaking</string>
+    <string name="voice_stop_btn">Stop</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_recording_fallback">Offline transcription is unavailable on this device — recording audio directly so nothing is lost.</string>
+    <string name="voice_permission_needed">Microphone permission is needed to capture voice notes locally on your device.</string>
+    <string name="voice_permission_btn">Allow microphone</string>
+    <string name="voice_honesty_notice">This text is auto-heard and needs review; accuracy depends on your device’s speech engine.</string>
+    <string name="voice_transcript_label">Transcribed text (editable)</string>
+    <string name="voice_split_btn">Split into tasks</string>
+    <string name="voice_tasks_header">Detected tasks (%1$d)</string>
+    <string name="voice_save_tasks_btn">Save tasks (%1$d)</string>
+    <string name="voice_tasks_saved">Saved %1$d tasks</string>
+    <string name="voice_audio_fallback_title">Saved voice recording</string>
+    <string name="voice_audio_fallback_body">Speech transcription was unavailable during recording, so the audio file itself was saved locally.</string>
+    <string name="voice_audio_saved_msg">Transcription did not work, so your voice recording was saved locally instead.</string>
+    <string name="voice_record_failed_msg">Audio recording is unavailable on this device. You can type tasks below and split them here.</string>
+    <string name="voice_note_tag">voice</string>
+    <string name="voice_no_tasks_hint">Tap Start speaking or type tasks separated by commas or new lines.</string>
+
+    <!-- Smarter Reminders -->
+    <string name="reminder_type_time">Time</string>
+    <string name="reminder_type_location">Location</string>
+    <string name="reminder_type_app_open">On open</string>
+    <string name="reminder_type_app_open_full">On app open</string>
+    <string name="reminder_location_label">Place name</string>
+    <string name="reminder_location_label_hint">e.g. Pharmacy or Office</string>
+    <string name="reminder_location_lat">Latitude</string>
+    <string name="reminder_location_lon">Longitude</string>
+    <string name="reminder_location_radius">Radius (meters)</string>
+    <string name="reminder_use_current_location">Use current location</string>
+    <string name="reminder_location_permission_needed">Foreground location permission is required to check when you arrive at this place.</string>
+    <string name="reminder_location_not_available">Could not read your current location. Make sure location is enabled or enter coordinates manually.</string>
+    <string name="reminder_location_invalid">Enter valid latitude and longitude coordinates first.</string>
+    <string name="reminder_location_honesty_note">No background tracking or internet: alerts use Android’s local proximity API plus a check when opening the app.</string>
+    <string name="reminder_app_open_desc">An in-app prompt will appear the next time you open Gawaya.</string>
+    <string name="reminder_save_btn">Save reminder</string>
+    <string name="reminder_cancel_btn">Cancel reminder</string>
+    <string name="reminder_manage_title">Active reminders</string>
+    <string name="reminder_manage_desc">View and cancel time, location, and on-open reminders</string>
+    <string name="reminder_empty_title">No active reminders</string>
+    <string name="reminder_empty_desc">Set a time, location, or on-app-open reminder on any saved item.</string>
+    <string name="reminder_app_open_dialog_title">Reminders on app open</string>
+    <string name="reminder_location_alert_title">Location reminder</string>
+    <string name="reminder_open_item">Open item</string>
+    <string name="reminder_dismiss">Got it</string>
+    <string name="reminder_radius_fmt">%1$d m radius</string>
+    <string name="quicksave_screenshot_reminder_title">Image saved — add a reminder?</string>
+    <string name="quicksave_screenshot_skip">Not now</string>
+</resources>
