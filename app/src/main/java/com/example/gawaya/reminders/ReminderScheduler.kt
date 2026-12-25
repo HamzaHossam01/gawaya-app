@@ -333,12 +333,82 @@ class BootReceiver : BroadcastReceiver() {
             try {
                 val repo = (context.applicationContext as? GawayaApp)?.repository ?: return@launch
                 repo.rescheduleAllReminders()
+                DailyMaintenanceScheduler.schedule(context)
                 val prefs = repo.preferences.getOnce()
                 if (prefs.weeklySummaryEnabled) {
                     WeeklySummaryScheduler.schedule(context)
                 }
             } catch (_: Throwable) {
             } finally {
+                pendingResult.finish()
+            }
+        }
+    }
+}
+
+/**
+ * Daily on-device maintenance: empties recycle-bin items older than 30 days and runs
+ * the optional daily auto backup, even on days the user never opens the app.
+ *
+ * A plain AlarmManager alarm (no new dependency), re-armed after every run and after a
+ * reboot, so it keeps working on a phone that is only opened once in a while.
+ */
+object DailyMaintenanceScheduler {
+    const val REQUEST_CODE = 900_002
+    private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
+
+    /**
+     * Pure helper returning the next maintenance timestamp: tomorrow at 03:30 local time.
+     */
+    fun computeNextRunMillis(nowMillis: Long = System.currentTimeMillis()): Long {
+        val cal = Calendar.getInstance().apply {
+            timeInMillis = nowMillis
+            add(Calendar.DAY_OF_YEAR, 1)
+            set(Calendar.HOUR_OF_DAY, 3)
+            set(Calendar.MINUTE, 30)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        if (cal.timeInMillis <= nowMillis) {
+            cal.timeInMillis = nowMillis + DAY_MILLIS
+        }
+        return cal.timeInMillis
+    }
+
+    fun schedule(context: Context, triggerAtMillis: Long = computeNextRunMillis()) {
+        val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
+        val pi = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE,
+            Intent(context, DailyMaintenanceReceiver::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val exact = !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms())
+        runCatching {
+            if (exact) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi)
+            } else {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi)
+            }
+        }.onFailure {
+            runCatching { alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi) }
+        }
+    }
+}
+
+class DailyMaintenanceReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val repo = (context.applicationContext as? GawayaApp)?.repository
+                if (repo != null) {
+                    repo.purgeExpiredTrash()
+                    repo.backupManager.runDailyAutoBackupIfNeeded(repo.preferences.getOnce())
+                }
+            } catch (_: Throwable) {
+            } finally {
+                DailyMaintenanceScheduler.schedule(context)
                 pendingResult.finish()
             }
         }
