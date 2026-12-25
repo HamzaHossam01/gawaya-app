@@ -3,6 +3,11 @@ name: build-release
 # started deliberately when there is a set of changes worth testing.
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish a public GitHub release for this build"
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -118,20 +123,21 @@ jobs:
           name: build-log
           path: build.log
       - name: Publish the release APK on GitHub
+        if: inputs.publish_release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REL=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          cp "$REL" "$RUNNER_TEMP/Gawaya-9.apk"
-          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-9.apk")"
-          sha256sum "$RUNNER_TEMP/Gawaya-9.apk"
-          if ! gh release view v9 >/dev/null 2>&1; then
-            gh release create v9 --title "GOWAYA v9" --target "$GITHUB_SHA" \
-              --notes "GOWAYA v9: نسخة كاملة يونيفرسال. شعار جديد (الوسم) واسم GOWAYA. نفس الباكدج ونفس التوقيع، فالتحديث يركب فوق أي نسخة قديمة."
+          cp "$REL" "$RUNNER_TEMP/Gawaya-10.apk"
+          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-10.apk")"
+          sha256sum "$RUNNER_TEMP/Gawaya-10.apk"
+          if ! gh release view v10 >/dev/null 2>&1; then
+            gh release create v10 --title "Gowaya v10" --target "$GITHUB_SHA" \
+              --notes "Gowaya v10"
           fi
-          gh release upload v9 "$RUNNER_TEMP/Gawaya-9.apk" --clobber
-          gh release view v9 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
+          gh release upload v10 "$RUNNER_TEMP/Gawaya-10.apk" --clobber
+          gh release view v10 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
 
   emulator:
     needs: build
