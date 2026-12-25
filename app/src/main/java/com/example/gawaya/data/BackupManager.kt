@@ -411,8 +411,13 @@ class BackupManager(
 
         try {
             val treeUri = Uri.parse(folderUriStr)
-            val dir = DocumentFile.fromTreeUri(context, treeUri) ?: return@withContext false
-            if (!dir.canWrite()) return@withContext false
+            val dir = DocumentFile.fromTreeUri(context, treeUri)
+            if (dir == null || !dir.canWrite()) {
+                // The folder is gone or the granted access was revoked: tell the UI instead of
+                // silently keeping an old "last backup" date on screen.
+                prefs.setAutoBackupBroken(true)
+                return@withContext false
+            }
 
             val bytes = buildArchiveBytes(password = null)
             val fileName = "gawaya_backup_$today.gawaya"
@@ -442,6 +447,7 @@ class BackupManager(
                 }
             }
 
+            prefs.setAutoBackupBroken(false)
             prefs.setLastAutoBackupDate(today)
             true
         } catch (_: Throwable) {
