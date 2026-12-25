@@ -403,7 +403,9 @@ class FeaturePackProofTest {
             android.content.pm.PackageManager.GET_PERMISSIONS
         )
         val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
-        assertFalse("INTERNET must remain stripped", "android.permission.INTERNET" in perms)
+        // INTERNET is required only for the one-time on-device model download;
+        // nothing else in the app talks to a server.
+        assertTrue("INTERNET is expected for the one-time model download", "android.permission.INTERNET" in perms)
         assertFalse("ACCESS_NETWORK_STATE must remain stripped", "android.permission.ACCESS_NETWORK_STATE" in perms)
         assertFalse(
             "ACCESS_BACKGROUND_LOCATION must NOT be requested",
