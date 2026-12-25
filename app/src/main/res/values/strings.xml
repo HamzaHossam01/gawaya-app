@@ -174,6 +174,7 @@
     <string name="settings_auto_backup">Daily auto backup</string>
     <string name="settings_auto_backup_desc">Saves an automatic daily backup in a folder of your choice</string>
     <string name="settings_auto_backup_off">Off</string>
+    <string name="settings_auto_backup_needs_permission">Folder access was lost — pick the folder again</string>
     <string name="settings_auto_backup_last">Last backup: %1$s</string>
     <string name="settings_reminders">Reminders</string>
     <string name="settings_reminders_enabled">Notifications active</string>
