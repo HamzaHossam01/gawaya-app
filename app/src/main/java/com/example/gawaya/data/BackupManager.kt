@@ -415,19 +415,32 @@ class BackupManager(
             if (!dir.canWrite()) return@withContext false
 
             val bytes = buildArchiveBytes(password = null)
-            // Remove older auto-backup files so only one file exists and gets replaced
+            val fileName = "gawaya_backup_$today.gawaya"
+
+            // Write today's backup FIRST. The older file is only removed once the new one is
+            // safely on disk, so a failed write (storage full, revoked permission, cancelled
+            // SAF stream) can never leave the user with no backup at all.
+            val target = dir.createFile("application/octet-stream", fileName) ?: return@withContext false
+            val written = runCatching {
+                context.contentResolver.openOutputStream(target.uri)?.use { out ->
+                    out.write(bytes)
+                    out.flush()
+                    true
+                } ?: false
+            }.getOrDefault(false)
+
+            if (!written || target.length() <= 0L) {
+                runCatching { target.delete() }
+                return@withContext false
+            }
+
+            // Now that today's file exists, drop the previous days' auto-backups.
             dir.listFiles().forEach { f ->
                 val name = f.name ?: return@forEach
-                if (name.startsWith("gawaya_backup_") && name.endsWith(".gawaya")) {
-                    f.delete()
+                if (name.startsWith("gawaya_backup_") && name.endsWith(".gawaya") && name != fileName) {
+                    runCatching { f.delete() }
                 }
             }
-            val fileName = "gawaya_backup_$today.gawaya"
-            val target = dir.createFile("application/octet-stream", fileName) ?: return@withContext false
-            context.contentResolver.openOutputStream(target.uri)?.use { out ->
-                out.write(bytes)
-                out.flush()
-            } ?: return@withContext false
 
             prefs.setLastAutoBackupDate(today)
             true
