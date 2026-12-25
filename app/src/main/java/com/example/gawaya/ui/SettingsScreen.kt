@@ -547,12 +547,12 @@ fun SettingsScreen(
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.settings_auto_backup),
-                    subtitle = if (prefs.autoBackupFolderUri != null) {
-                        prefs.lastAutoBackupDate?.let {
+                    subtitle = when {
+                        prefs.autoBackupFolderUri == null -> stringResource(R.string.settings_auto_backup_off)
+                        prefs.autoBackupBroken -> stringResource(R.string.settings_auto_backup_needs_permission)
+                        else -> prefs.lastAutoBackupDate?.let {
                             stringResource(R.string.settings_auto_backup_last, it)
                         } ?: stringResource(R.string.settings_auto_backup_desc)
-                    } else {
-                        stringResource(R.string.settings_auto_backup_off)
                     },
                     onClick = {
                         if (prefs.autoBackupFolderUri != null) {
