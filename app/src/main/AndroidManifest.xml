@@ -171,6 +171,10 @@
         </receiver>
 
         <receiver
+            android:name=".gawaya.reminders.DailyMaintenanceReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".gawaya.reminders.WeeklySummaryReceiver"
             android:exported="false" />
 
