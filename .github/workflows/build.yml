@@ -70,7 +70,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-lint-log
-          path: test-lint.log
+          path: |
+            test-lint.log
+            app/build/reports/lint-results-debug.txt
+            app/build/reports/lint-results-debug.xml
       - name: Build release APK
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/gawaya-upload.jks
