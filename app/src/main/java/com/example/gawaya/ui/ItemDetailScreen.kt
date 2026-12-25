@@ -378,7 +378,13 @@ fun ItemDetailScreen(
                     }
                 }
 
-                if (item.content.isNotBlank() && !(itemType == ItemType.LINK && item.content.trim() == item.url?.trim())) {
+                // A quick-saved note often has its first line as both title and body.
+                // Showing the same sentence twice looks broken, so the body is skipped when
+                // it only repeats the title.
+                if (item.content.isNotBlank() &&
+                    !(itemType == ItemType.LINK && item.content.trim() == item.url?.trim()) &&
+                    item.content.trim() != item.title.trim()
+                ) {
                     Spacer(modifier = Modifier.height(20.dp))
                     SelectionContainer {
                         Text(
