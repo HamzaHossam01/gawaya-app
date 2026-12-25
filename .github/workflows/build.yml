@@ -64,7 +64,7 @@ jobs:
       - name: Unit tests and lint
         run: |
           set -o pipefail
-          gradle :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace 2>&1 | tee test-lint.log
+          gradle :app:test :app:lint --no-daemon --stacktrace 2>&1 | tee test-lint.log
       - name: Upload test and lint log
         if: always()
         uses: actions/upload-artifact@v4
