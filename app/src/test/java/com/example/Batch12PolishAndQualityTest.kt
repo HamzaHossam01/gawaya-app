@@ -100,8 +100,10 @@ class Batch12PolishAndQualityTest {
 
                 // 1. Strip format tokens like %1$s, %2$d, %s, %d
                 var clean = text.replace(Regex("%\\d*\\$?[a-zA-Z]"), "")
-                // 2. Remove allowed brand words
+                // 2. Remove allowed brand words and the two technical acronyms
+                //    that stay Latin in Arabic UI (QR code, AES encryption).
                 clean = clean.replace("Gawaya", "").replace("GOWAYA", "")
+                    .replace("QR", "").replace("AES", "")
                 // 3. Remove escape sequences like \n, \t
                 clean = clean.replace("\\n", " ").replace("\\t", " ").replace("\n", " ")
 
