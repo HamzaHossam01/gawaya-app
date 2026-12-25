@@ -21,6 +21,7 @@ data class AppPrefs(
     val bubbleEnabled: Boolean = false,
     val autoBackupFolderUri: String? = null,
     val lastAutoBackupDate: String? = null,
+    val autoBackupBroken: Boolean = false,
     val dismissedHints: Set<String> = emptySet(),
     val recentSearches: List<String> = emptyList(),
     val vaultLockDelay: VaultLockDelay = VaultLockDelay.THIRTY_SECONDS,
@@ -37,6 +38,7 @@ class GawayaPreferences(private val context: Context) {
         val BUBBLE_ENABLED = booleanPreferencesKey("bubble_enabled")
         val AUTO_BACKUP_FOLDER_URI = stringPreferencesKey("auto_backup_folder_uri")
         val LAST_AUTO_BACKUP_DATE = stringPreferencesKey("last_auto_backup_date")
+        val AUTO_BACKUP_BROKEN = booleanPreferencesKey("auto_backup_broken")
         val DISMISSED_HINTS = stringSetPreferencesKey("dismissed_hints")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
         val VAULT_LOCK_DELAY = stringPreferencesKey("vault_lock_delay")
@@ -58,6 +60,7 @@ class GawayaPreferences(private val context: Context) {
             bubbleEnabled = p[Keys.BUBBLE_ENABLED] ?: false,
             autoBackupFolderUri = p[Keys.AUTO_BACKUP_FOLDER_URI],
             lastAutoBackupDate = p[Keys.LAST_AUTO_BACKUP_DATE],
+            autoBackupBroken = p[Keys.AUTO_BACKUP_BROKEN] ?: false,
             dismissedHints = p[Keys.DISMISSED_HINTS] ?: emptySet(),
             recentSearches = recentList,
             vaultLockDelay = VaultLockDelay.fromString(p[Keys.VAULT_LOCK_DELAY] ?: VaultLockDelay.THIRTY_SECONDS.name),
@@ -89,7 +92,17 @@ class GawayaPreferences(private val context: Context) {
         context.gawayaDataStore.edit {
             if (uri == null) it.remove(Keys.AUTO_BACKUP_FOLDER_URI)
             else it[Keys.AUTO_BACKUP_FOLDER_URI] = uri
+            // A freshly picked folder clears the "access lost" warning.
+            if (uri != null) it[Keys.AUTO_BACKUP_BROKEN] = false
         }
+    }
+
+    /**
+     * True when the configured backup folder can no longer be written (permission revoked,
+     * folder deleted, or SD card removed) so Settings can say so instead of showing a stale date.
+     */
+    suspend fun setAutoBackupBroken(broken: Boolean) {
+        context.gawayaDataStore.edit { it[Keys.AUTO_BACKUP_BROKEN] = broken }
     }
 
     suspend fun setLastAutoBackupDate(dateIso: String?) {
