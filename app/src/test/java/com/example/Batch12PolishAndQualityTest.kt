@@ -100,8 +100,8 @@ class Batch12PolishAndQualityTest {
 
                 // 1. Strip format tokens like %1$s, %2$d, %s, %d
                 var clean = text.replace(Regex("%\\d*\\$?[a-zA-Z]"), "")
-                // 2. Remove allowed brand word "Gawaya"
-                clean = clean.replace("Gawaya", "")
+                // 2. Remove allowed brand words
+                clean = clean.replace("Gawaya", "").replace("GOWAYA", "")
                 // 3. Remove escape sequences like \n, \t
                 clean = clean.replace("\\n", " ").replace("\\t", " ").replace("\n", " ")
 
@@ -321,7 +321,7 @@ class Batch12PolishAndQualityTest {
         }
 
         // Verify Step 0: OnboardingScreen renders at 1.5x font scale without crash
-        composeRule.onNodeWithTag("onboarding_start_button").assertIsDisplayed()
+        composeRule.onNodeWithTag("tutorial_skip_button").assertIsDisplayed()
 
         // Verify Step 1: SavedScreen renders
         step.intValue = 1
@@ -526,7 +526,7 @@ class Batch12PolishAndQualityTest {
         val startNs = System.nanoTime()
         ActivityScenario.launch(MainActivity::class.java).use {
             composeRule.waitUntil(timeoutMillis = 5_000L) {
-                composeRule.onAllNodesWithTag("onboarding_start_button").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithTag("tutorial_skip_button").fetchSemanticsNodes().isNotEmpty() ||
                     composeRule.onAllNodesWithTag("fab_quick_save").fetchSemanticsNodes().isNotEmpty()
             }
             val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L
@@ -625,13 +625,13 @@ class Batch12PolishAndQualityTest {
         val bgFile = File(resDir, "drawable/ic_launcher_background.xml")
         assertTrue("ic_launcher_background.xml must exist: ${bgFile.path}", bgFile.exists())
         val bgXml = bgFile.readText()
-        assertTrue("Launcher background must be full-bleed #3D4B2F", bgXml.contains("#3D4B2F"))
+        assertTrue("Launcher background must be warm paper #F6F3EC", bgXml.contains("#F6F3EC"))
 
         // 2. Verify ic_launcher_foreground.xml has geometric square mark
         val fgFile = File(resDir, "drawable/ic_launcher_foreground.xml")
         assertTrue("ic_launcher_foreground.xml must exist: ${fgFile.path}", fgFile.exists())
         val fgXml = fgFile.readText()
-        assertTrue("Launcher foreground must use warm paper color #F6F3EC", fgXml.contains("#F6F3EC"))
+        assertTrue("Launcher foreground must be the brand green #3D4B2F", fgXml.contains("#3D4B2F"))
 
         // 3. Verify themes.xml has windowBackground = @color/gawaya_bg
         val themeFile = File(resDir, "values/themes.xml")
