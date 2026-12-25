@@ -61,6 +61,16 @@ jobs:
             -in "$RUNNER_TEMP/ks.enc" \
             -out "$RUNNER_TEMP/gawaya-upload.jks" \
             -pass pass:"$KEYSTORE_PASSPHRASE"
+      - name: Unit tests and lint
+        run: |
+          set -o pipefail
+          gradle :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace 2>&1 | tee test-lint.log
+      - name: Upload test and lint log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-lint-log
+          path: test-lint.log
       - name: Build release APK
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/gawaya-upload.jks
