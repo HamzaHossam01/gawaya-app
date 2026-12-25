@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -49,7 +50,7 @@ fun AiSetupDialog(
 
     fun tr(ar: String, en: String): String = if (isArabic) ar else en
 
-    remember { AiDownloader.prime(context) }
+    LaunchedEffect(Unit) { AiDownloader.prime(context) }
     val bytes by AiDownloader.bytes.collectAsState()
     val running by AiDownloader.running.collectAsState()
     val retrying by AiDownloader.retrying.collectAsState()
