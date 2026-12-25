@@ -11,6 +11,7 @@ import com.example.gawaya.data.GawayaPreferences
 import com.example.gawaya.data.GawayaRepository
 import com.example.gawaya.data.MediaStorage
 import com.example.gawaya.data.OcrHelper
+import com.example.gawaya.reminders.DailyMaintenanceScheduler
 import com.example.gawaya.reminders.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +38,7 @@ class GawayaApp : Application(), ImageLoaderFactory {
             com.example.gawaya.ui.GawayaLocaleHelper.getSavedLanguage(this)
         )
         ReminderScheduler.ensureNotificationChannel(this)
+        DailyMaintenanceScheduler.schedule(this)
 
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(
