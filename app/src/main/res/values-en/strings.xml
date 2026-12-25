@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Gawaya</string>
-    <string name="app_latin_name">Gawaya</string>
+    <string name="app_name">GOWAYA</string>
+    <string name="app_latin_name">GOWAYA</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_saved">Saved</string>
@@ -47,7 +47,7 @@
     <string name="action_clear_reminder">Clear reminder</string>
 
     <!-- Search & Filters -->
-    <string name="search_hint">Search Gawaya…</string>
+    <string name="search_hint">Search GOWAYA…</string>
     <string name="filter_all">All</string>
     <string name="type_note">Note</string>
     <string name="type_link">Link</string>
@@ -127,8 +127,8 @@
     <string name="vault_auth_failed">Could not verify identity</string>
 
     <!-- Reminders -->
-    <string name="notification_channel_name">Gawaya</string>
-    <string name="notification_channel_desc">Reminders for items saved in Gawaya</string>
+    <string name="notification_channel_name">GOWAYA</string>
+    <string name="notification_channel_desc">Reminders for items saved in GOWAYA</string>
     <string name="reminder_title">Set reminder</string>
     <string name="reminder_in_1_hour">In 1 hour</string>
     <string name="reminder_tomorrow_morning">Tomorrow morning</string>
@@ -152,14 +152,14 @@
     <string name="bubble_title">Floating bubble</string>
     <string name="bubble_desc">Save copied links in one tap over any app</string>
     <string name="bubble_permission_title">Display over other apps</string>
-    <string name="bubble_permission_msg">To show the bubble, allow Gawaya to display over other apps. You can turn it off anytime, and nothing is ever sent to any server.</string>
+    <string name="bubble_permission_msg">To show the bubble, allow GOWAYA to display over other apps. You can turn it off anytime, and nothing is ever sent to any server.</string>
     <string name="bubble_permission_grant">Open settings</string>
-    <string name="bubble_saved_toast">Saved to Gawaya</string>
+    <string name="bubble_saved_toast">Saved to GOWAYA</string>
     <string name="bubble_empty_toast">Clipboard is empty</string>
     <string name="bubble_notification_text">Floating bubble is active</string>
     <string name="bubble_dismiss_label">Drag here to close</string>
     <string name="widget_hint">Quick save note or link…</string>
-    <string name="widget_description">Quickly save a note or link into Gawaya</string>
+    <string name="widget_description">Quickly save a note or link into GOWAYA</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -169,8 +169,8 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_language">Language</string>
     <string name="settings_backup">Backup &amp; Export</string>
-    <string name="settings_export">Export Gawaya file</string>
-    <string name="settings_import">Import Gawaya file</string>
+    <string name="settings_export">Export GOWAYA file</string>
+    <string name="settings_import">Import GOWAYA file</string>
     <string name="settings_auto_backup">Daily auto backup</string>
     <string name="settings_auto_backup_desc">Saves an automatic daily backup in a folder of your choice</string>
     <string name="settings_auto_backup_off">Off</string>
@@ -187,7 +187,7 @@
     <string name="settings_erase_all">Erase all data</string>
     <string name="settings_erase_title">Erase all data</string>
     <string name="settings_erase_msg">This permanently deletes all notes, photos, and files. Type “%1$s” to confirm.</string>
-    <string name="settings_erase_confirm_word">Gawaya</string>
+    <string name="settings_erase_confirm_word">GOWAYA</string>
     <string name="settings_erase_done">Everything erased</string>
     <string name="settings_about">About</string>
 
@@ -244,7 +244,7 @@
     <string name="import_preview_title">Import backup</string>
     <string name="import_preview_msg">Adding %1$d new items and skipping %2$d duplicates. Continue?</string>
     <string name="import_preview_confirm">Import</string>
-    <string name="import_corrupt_file">File is corrupted or not a valid Gawaya backup</string>
+    <string name="import_corrupt_file">File is corrupted or not a valid GOWAYA backup</string>
     <string name="detail_zoom_hint">Pinch to zoom, or double tap to reset</string>
 
     <!-- Batch 4: Vault Lock Delay & Open-Source Licenses -->
@@ -262,12 +262,12 @@
     <string name="link_kind_instagram">Instagram</string>
     <string name="link_kind_pdf">Document</string>
     <string name="link_kind_website">Website</string>
-    <string name="qs_tile_label">Save to Gawaya</string>
-    <string name="qs_tile_disabled_toast">Enable the Quick Settings tile in Gawaya Settings first</string>
+    <string name="qs_tile_label">Save to GOWAYA</string>
+    <string name="qs_tile_disabled_toast">Enable the Quick Settings tile in GOWAYA Settings first</string>
     <string name="settings_qs_tile_title">Quick Settings tile</string>
     <string name="settings_qs_tile_desc">A tile in Quick Settings that saves your clipboard in one tap</string>
     <string name="settings_qs_tile_add_btn">Add to panel</string>
-    <string name="settings_qs_tile_add_hint">If not added automatically, pull down Quick Settings and edit tiles to add “Save to Gawaya”.</string>
+    <string name="settings_qs_tile_add_hint">If not added automatically, pull down Quick Settings and edit tiles to add “Save to GOWAYA”.</string>
     <string name="settings_weekly_summary_title">Weekly summary</string>
     <string name="settings_weekly_summary_desc">Local notification once a week showing how many items you saved</string>
     <string name="weekly_summary_title">Your weekly summary</string>
@@ -359,7 +359,7 @@
     <string name="reminder_location_not_available">Could not read your current location. Make sure location is enabled or enter coordinates manually.</string>
     <string name="reminder_location_invalid">Enter valid latitude and longitude coordinates first.</string>
     <string name="reminder_location_honesty_note">No background tracking or internet: alerts use Android’s local proximity API plus a check when opening the app.</string>
-    <string name="reminder_app_open_desc">An in-app prompt will appear the next time you open Gawaya.</string>
+    <string name="reminder_app_open_desc">An in-app prompt will appear the next time you open GOWAYA.</string>
     <string name="reminder_save_btn">Save reminder</string>
     <string name="reminder_cancel_btn">Cancel reminder</string>
     <string name="reminder_manage_title">Active reminders</string>
@@ -373,4 +373,72 @@
     <string name="reminder_radius_fmt">%1$d m radius</string>
     <string name="quicksave_screenshot_reminder_title">Image saved — add a reminder?</string>
     <string name="quicksave_screenshot_skip">Not now</string>
+
+    <!-- v8: notification channels, shortcuts, settings groups, tutorial -->
+    <string name="notif_channel_reminders_name">Reminders</string>
+    <string name="notif_channel_reminders_desc">Time, place and app-open reminders for the things you saved</string>
+    <string name="notif_channel_weekly_name">Weekly summary</string>
+    <string name="notif_channel_weekly_desc">One quiet line at the end of the week about what you kept</string>
+    <string name="notif_channel_bubble_name">Quick save bubble</string>
+    <string name="notif_channel_bubble_desc">Shown only while the floating quick-save bubble is on</string>
+    <string name="notif_channel_reminders_title_one">Reminder</string>
+    <string name="notif_channel_group_label">GOWAYA</string>
+
+    <string name="shortcut_new_short">Save</string>
+    <string name="shortcut_new_long">Save something new</string>
+    <string name="shortcut_vault_short">Vault</string>
+    <string name="shortcut_vault_long">Open the vault</string>
+    <string name="shortcut_last_week_short">This week</string>
+    <string name="shortcut_last_week_long">What you saved this week</string>
+    <string name="shortcut_search_short">Search</string>
+    <string name="shortcut_search_long">Search everything</string>
+
+    <string name="settings_group_look">Look and language</string>
+    <string name="settings_group_privacy">Privacy and lock</string>
+    <string name="settings_group_capture">Quick capture</string>
+    <string name="settings_group_reminders">Reminders</string>
+    <string name="settings_group_data">Your data</string>
+    <string name="settings_group_about">About GOWAYA</string>
+    <string name="settings_tutorial_title">How GOWAYA works</string>
+    <string name="settings_tutorial_desc">A short tour of every feature, replay any time</string>
+
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_start">Start</string>
+    <string name="tutorial_done">Done</string>
+    <string name="tutorial_step">%1$d / %2$d</string>
+
+    <string name="tut_welcome_title">Everything you keep, in one place</string>
+    <string name="tut_welcome_body">Notes, links, photos, files, cards and passwords, all inside this app. No account, no cloud, and nothing leaves your phone.</string>
+    <string name="tut_save_title">Save anything in two taps</string>
+    <string name="tut_save_body">Type it, paste a link, or share from any app with the share sheet. The floating bubble, the quick-settings tile and the home-screen widget all save without opening GOWAYA.</string>
+    <string name="tut_search_title">Search in Arabic, the way you write</string>
+    <string name="tut_search_body">Search ignores hamza, taa marbuta and diacritics, and it reads the text inside your photos too. Recent searches are one tap away.</string>
+    <string name="tut_collections_title">Organise without effort</string>
+    <string name="tut_collections_body">GOWAYA groups what you save by itself: links, images, files, this week, archive. You can add your own collections whenever you want.</string>
+    <string name="tut_vault_title">Private things, locked</string>
+    <string name="tut_vault_body">Anything you move to the vault is hidden from the main lists and opens only with your fingerprint or device lock. It locks again on its own after the delay you choose.</string>
+    <string name="tut_cards_title">Cards and barcodes</string>
+    <string name="tut_cards_body">Keep bank, transit, membership and gift cards with their barcode or QR, plus a photo of each side. Tap a card to show the code full screen at the till.</string>
+    <string name="tut_reminders_title">Reminders that fit your day</string>
+    <string name="tut_reminders_body">Remind me at a time, when I arrive at a place, or the next time I open the app. Snooze ten minutes straight from the notification.</string>
+    <string name="tut_voice_title">Talk, and get tasks</string>
+    <string name="tut_voice_body">Record a voice note and GOWAYA writes it down on the phone, then splits it into separate tasks you can edit before saving.</string>
+    <string name="tut_ai_title">Intelligence that stays on the device</string>
+    <string name="tut_ai_body">Two models download once, about 500 MB, and then work offline: one for speech, one for understanding. Nothing is sent anywhere and the app asks for internet only for that download.</string>
+    <string name="tut_home_title">On your home screen</string>
+    <string name="tut_home_body">Long-press the GOWAYA icon for shortcuts, and add the widget to save a note or link without opening anything.</string>
+    <string name="tut_backup_title">Your data is yours</string>
+    <string name="tut_backup_body">Export an encrypted backup with AES-256 whenever you like, and import it on a new phone. Without the password nobody can open it, including us.</string>
+    <string name="tut_permissions_title">Two permissions, nothing more</string>
+    <string name="tut_permissions_body">Notifications so reminders can reach you, and fingerprint or device lock for the vault. Both are optional, and both can be changed later in Settings.</string>
+    <string name="tut_ready_title">You are all set</string>
+    <string name="tut_ready_body">Start with something small: save a link, then search for it a week later. That is the whole idea.</string>
+
+    <!-- v8: secret vault + personal folder quick actions on any image -->
+    <string name="personal_folder_name">Personal folder</string>
+    <string name="action_to_secret_vault">Secret vault</string>
+    <string name="action_to_personal_folder">Personal folder</string>
+    <string name="detail_moved_to_folder">Moved to the personal folder</string>
 </resources>
