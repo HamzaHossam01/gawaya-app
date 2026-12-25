@@ -729,6 +729,7 @@ private fun GawayaMainShell(
                 )
 
                 is SubScreen.Detail -> {
+                    val personalFolderName = stringResource(R.string.personal_folder_name)
                     val itemFlow = remember(current.itemId) {
                         viewModel.repository.observeItem(current.itemId)
                     }
@@ -762,7 +763,7 @@ private fun GawayaMainShell(
                                 ).show()
                             },
                             onMoveToPersonalFolder = {
-                                val folderName = context.getString(R.string.personal_folder_name)
+                                val folderName = personalFolderName
                                 val existingFolder = allCollections.firstOrNull { it.name.trim() == folderName.trim() }
                                 if (existingFolder != null) {
                                     viewModel.setItemCollection(loaded.id, existingFolder.id)
