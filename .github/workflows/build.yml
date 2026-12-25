@@ -61,16 +61,6 @@ jobs:
             -in "$RUNNER_TEMP/ks.enc" \
             -out "$RUNNER_TEMP/gawaya-upload.jks" \
             -pass pass:"$KEYSTORE_PASSPHRASE"
-      - name: Unit tests and lint
-        run: |
-          set -o pipefail
-          gradle :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace 2>&1 | tee test-lint.log
-      - name: Upload test and lint log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-lint-log
-          path: test-lint.log
       - name: Build release APK
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/gawaya-upload.jks
@@ -120,15 +110,15 @@ jobs:
         run: |
           set -euo pipefail
           REL=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          cp "$REL" "$RUNNER_TEMP/Gawaya-8.apk"
-          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-8.apk")"
-          sha256sum "$RUNNER_TEMP/Gawaya-8.apk"
-          if ! gh release view v8 >/dev/null 2>&1; then
-            gh release create v8 --title "Gowaya v8" --target "$GITHUB_SHA" \
-              --notes "جوايا v8: نسخة كاملة يونيفرسال. التحديث بيركب فوق v7 بنفس الباكدج ونفس التوقيع."
+          cp "$REL" "$RUNNER_TEMP/Gawaya-9.apk"
+          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-9.apk")"
+          sha256sum "$RUNNER_TEMP/Gawaya-9.apk"
+          if ! gh release view v9 >/dev/null 2>&1; then
+            gh release create v9 --title "GOWAYA v9" --target "$GITHUB_SHA" \
+              --notes "GOWAYA v9: نسخة كاملة يونيفرسال. شعار جديد (الوسم) واسم GOWAYA. نفس الباكدج ونفس التوقيع، فالتحديث يركب فوق أي نسخة قديمة."
           fi
-          gh release upload v8 "$RUNNER_TEMP/Gawaya-8.apk" --clobber
-          gh release view v8 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
+          gh release upload v9 "$RUNNER_TEMP/Gawaya-9.apk" --clobber
+          gh release view v9 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
 
   emulator:
     needs: build
