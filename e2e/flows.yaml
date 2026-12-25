@@ -474,3 +474,18 @@ appId: com.gawaya.app
 - waitForAnimationToEnd
 - takeScreenshot: 135_vault_unlocked
 - assertVisible: "VAULT TEST 8241"
+
+# @flow 26_launcher_icon
+# Launcher icon as installed, plus the in-app top bar of the shipped build.
+appId: com.gawaya.app
+---
+- pressKey: Home
+- waitForAnimationToEnd
+- takeScreenshot: 140_launcher_home
+- swipe:
+    direction: UP
+- waitForAnimationToEnd
+- takeScreenshot: 141_launcher_drawer
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: 142_app_bar
