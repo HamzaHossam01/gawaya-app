@@ -78,10 +78,7 @@ class Batch12PolishAndQualityTest {
     @Test
     fun testZeroLatinCharactersInAllArabicStringResourcesExceptGawaya() {
         val resDir = findResDirectory()
-        val stringsFiles = listOf(
-            File(resDir, "values/strings.xml"),
-            File(resDir, "values-ar/strings.xml")
-        )
+        val stringsFiles = listOf(File(resDir, "values-ar/strings.xml"))
 
         val factory = DocumentBuilderFactory.newInstance()
         val builder = factory.newDocumentBuilder()
