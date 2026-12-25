@@ -16,8 +16,8 @@ android {
     applicationId = "com.gawaya.app"
     minSdk = 26
     targetSdk = 37
-    versionCode = 8
-    versionName = "8.0.0"
+    versionCode = 9
+    versionName = "9.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
