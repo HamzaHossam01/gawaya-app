@@ -647,4 +647,19 @@ class Batch12PolishAndQualityTest {
             themeV31Xml.contains("android:windowSplashScreenBackground") && themeV31Xml.contains("@color/gawaya_bg")
         )
     }
+
+    @Test
+    fun testDailyMaintenanceRunsTomorrowAtHalfPastThree() {
+        val now = java.util.Calendar.getInstance().apply {
+            set(2026, java.util.Calendar.DECEMBER, 25, 18, 0, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val next = com.example.gawaya.reminders.DailyMaintenanceScheduler.computeNextRunMillis(now)
+        val cal = java.util.Calendar.getInstance().apply { timeInMillis = next }
+        assertEquals("next maintenance day", 26, cal.get(java.util.Calendar.DAY_OF_MONTH))
+        assertEquals("next maintenance hour", 3, cal.get(java.util.Calendar.HOUR_OF_DAY))
+        assertEquals("next maintenance minute", 30, cal.get(java.util.Calendar.MINUTE))
+        assertTrue("maintenance must be in the future", next > now)
+        assertTrue("maintenance must be within a day", next - now <= 24L * 60L * 60L * 1000L)
+    }
 }
