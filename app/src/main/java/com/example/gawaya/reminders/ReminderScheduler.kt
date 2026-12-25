@@ -404,7 +404,7 @@ class DailyMaintenanceReceiver : BroadcastReceiver() {
                 val repo = (context.applicationContext as? GawayaApp)?.repository
                 if (repo != null) {
                     repo.purgeExpiredTrash()
-                    repo.backupManager.runDailyAutoBackupIfNeeded(repo.preferences.getOnce())
+                    repo.backupManager.runDailyAutoBackupIfNeeded(repo.preferences)
                 }
             } catch (_: Throwable) {
             } finally {
