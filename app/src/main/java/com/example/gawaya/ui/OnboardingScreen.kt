@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -101,7 +102,9 @@ fun OnboardingScreen(
             ) {
                 Text(
                     text = stringResource(R.string.tutorial_step, page + 1, totalPages),
-                    style = MaterialTheme.typography.bodySmall,
+                    // The "current / total" pair is a number expression: force LTR so RTL layout
+                    // renders "1 / 9" instead of flipping it to "9 / 1".
+                    style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
