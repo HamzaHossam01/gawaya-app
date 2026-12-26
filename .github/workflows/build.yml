@@ -84,10 +84,10 @@ jobs:
             if [ -s "$JAR" ]; then echo "already have $V"; continue; fi
             for attempt in 1 2 3 4 5; do
               echo "fetch $V attempt $attempt"
-              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE1/$V/android-all-instrumented-$V.jar"; then
+              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE2/$V/android-all-instrumented-$V.jar"; then
                 break
               fi
-              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE2/$V/android-all-instrumented-$V.jar"; then
+              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE1/$V/android-all-instrumented-$V.jar"; then
                 break
               fi
               sleep 15
