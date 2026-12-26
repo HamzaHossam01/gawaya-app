@@ -585,6 +585,8 @@ private fun GawayaMainShell(
                     when (currentTab) {
                         MainTab.SAVED -> SavedScreen(
                             mainItems = mainItems,
+                            sortOrder = prefs.sortOrder,
+                            onSortOrderChange = viewModel::setSortOrder,
                             searchResults = searchResults,
                             isSearching = isSearching,
                             searchQuery = searchQuery,
@@ -753,6 +755,9 @@ private fun GawayaMainShell(
                             onEdit = { t, c, tags -> viewModel.updateItem(loaded.id, t, c, tags) },
                             onAssignCollection = { colId -> viewModel.setItemCollection(loaded.id, colId) },
                             onSetReminder = { at, repeat -> viewModel.setItemReminder(loaded.id, at, repeat) },
+                            onTogglePin = {
+                                viewModel.setItemPinned(loaded.id, !loaded.isPinned)
+                            },
                             onToggleArchive = {
                                 val next = !loaded.isArchived
                                 viewModel.setItemArchived(loaded.id, next)
