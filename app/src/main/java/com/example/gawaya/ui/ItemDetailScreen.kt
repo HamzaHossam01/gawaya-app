@@ -92,6 +92,7 @@ fun ItemDetailScreen(
     onSetReminder: (Long?, RepeatInterval) -> Unit,
     onToggleArchive: () -> Unit,
     onToggleVault: () -> Unit,
+    onTogglePin: () -> Unit = {},
     onMoveToPersonalFolder: () -> Unit = {},
     onDelete: () -> Unit,
     showDetailHint: Boolean = false,
@@ -132,6 +133,22 @@ fun ItemDetailScreen(
             backButtonTag = "detail_back_button",
             quietTitle = true,
             trailingContent = {
+                IconButton(
+                    onClick = onTogglePin,
+                    modifier = Modifier.testTag("detail_pin_button")
+                ) {
+                    Icon(
+                        imageVector = GawayaIcons.Bookmarks,
+                        contentDescription = stringResource(
+                            if (item.isPinned) R.string.action_unpin else R.string.action_pin
+                        ),
+                        tint = if (item.isPinned) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
                 IconButton(onClick = onToggleArchive) {
                     Icon(
                         imageVector = if (item.isArchived) GawayaIcons.Unarchive else GawayaIcons.Archive,
