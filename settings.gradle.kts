@@ -7,6 +7,9 @@ pluginManagement {
         includeGroupByRegex("androidx.*")
       }
     }
+    // Google's mirror of Maven Central first: repo.maven.apache.org rate-limits shared
+    // CI runner IPs (HTTP 429), which breaks dependency resolution mid-build.
+    maven("https://maven-central.storage-download.googleapis.com/maven2") { name = "MavenCentralMirror" }
     mavenCentral()
     gradlePluginPortal()
   }
@@ -18,6 +21,8 @@ dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     google()
+    // Same reason as above: hit the mirror before Maven Central itself.
+    maven("https://maven-central.storage-download.googleapis.com/maven2") { name = "MavenCentralMirror" }
     mavenCentral()
     maven("https://jitpack.io") {
       content {
