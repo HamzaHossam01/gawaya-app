@@ -456,4 +456,10 @@
     <string name="archive_confirm_title">Archive this item?</string>
     <string name="archive_confirm_body">It leaves your list and stays in the archive. You can bring it back any time.</string>
     <string name="tutorial_skip_tour">Skip the tour and go in</string>
+    <string name="settings_backup_now">Back up now</string>
+    <string name="settings_backup_now_desc">Writes a fresh backup to your chosen folder right now</string>
+    <string name="settings_backup_now_running">Backing up…</string>
+    <string name="settings_backup_now_done">Backup saved to your folder</string>
+    <string name="settings_backup_now_no_folder">Pick a backup folder first</string>
+    <string name="settings_backup_now_failed">Backup failed - check the folder and free space</string>
 </resources>
