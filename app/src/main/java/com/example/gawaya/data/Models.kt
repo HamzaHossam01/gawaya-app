@@ -91,10 +91,23 @@ data class ImportPreview(
 )
 
 enum class DateBucket {
+    PINNED,
     TODAY,
     YESTERDAY,
     LAST_WEEK,
     OLDER
+}
+
+/** How the saved list is ordered. Pinned items always stay on top. */
+enum class SortOrder {
+    NEWEST,
+    OLDEST,
+    TITLE;
+
+    companion object {
+        fun fromString(value: String?): SortOrder =
+            entries.firstOrNull { it.name == value } ?: NEWEST
+    }
 }
 
 enum class VaultLockDelay(val millis: Long) {
