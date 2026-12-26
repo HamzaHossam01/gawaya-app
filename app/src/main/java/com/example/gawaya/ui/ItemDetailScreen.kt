@@ -108,6 +108,7 @@ fun ItemDetailScreen(
     var showEditDialog by remember { mutableStateOf(false) }
     var showCollectionDialog by remember { mutableStateOf(false) }
     var showReminderDialog by remember { mutableStateOf(false) }
+    var showArchiveConfirm by remember { mutableStateOf(false) }
 
     val collectionName = collections.firstOrNull { it.id == item.collectionId }?.name
     val copiedMsg = stringResource(R.string.detail_copied)
@@ -149,7 +150,16 @@ fun ItemDetailScreen(
                         }
                     )
                 }
-                IconButton(onClick = onToggleArchive) {
+                IconButton(
+                    onClick = {
+                        if (item.isArchived) {
+                            onToggleArchive()
+                        } else {
+                            showArchiveConfirm = true
+                        }
+                    },
+                    modifier = Modifier.testTag("detail_archive_button")
+                ) {
                     Icon(
                         imageVector = if (item.isArchived) GawayaIcons.Unarchive else GawayaIcons.Archive,
                         contentDescription = stringResource(
@@ -639,6 +649,43 @@ fun ItemDetailScreen(
                 showReminderDialog = false
             },
             onDismiss = { showReminderDialog = false }
+        )
+    }
+
+    if (showArchiveConfirm) {
+        AlertDialog(
+            onDismissRequest = { showArchiveConfirm = false },
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            shape = RoundedCornerShape(14.dp),
+            title = {
+                Text(
+                    text = stringResource(R.string.archive_confirm_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.archive_confirm_body),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                GawayaDialogConfirmButton(
+                    text = stringResource(R.string.action_archive),
+                    onClick = {
+                        showArchiveConfirm = false
+                        onToggleArchive()
+                    },
+                    modifier = Modifier.testTag("archive_confirm_button")
+                )
+            },
+            dismissButton = {
+                GawayaDialogDismissButton(
+                    text = stringResource(R.string.action_cancel),
+                    onClick = { showArchiveConfirm = false },
+                    modifier = Modifier.testTag("archive_cancel_button")
+                )
+            }
         )
     }
 }
