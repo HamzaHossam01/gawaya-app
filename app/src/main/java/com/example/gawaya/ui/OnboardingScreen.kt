@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -101,11 +100,10 @@ fun OnboardingScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    // "current / total" is a number expression. TextDirection alone did not stop
-                    // RTL from swapping the two numbers, so wrap the pair in a Unicode LTR isolate
-                    // (LRI ... PDI) as well: that pins the visual order to "1 / 9".
-                    text = "\u2066" + stringResource(R.string.tutorial_step, page + 1, totalPages) + "\u2069",
-                    style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+                    // The counter uses a word separator ("1 من 9" / "1 of 9") because a bare
+                    // "1 / 9" gets its two numbers swapped by RTL bidi no matter the text direction.
+                    text = stringResource(R.string.tutorial_step, page + 1, totalPages),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
