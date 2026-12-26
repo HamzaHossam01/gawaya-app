@@ -59,7 +59,7 @@ interface SavedItemDao {
         """
         SELECT * FROM saved_items
         WHERE deletedAt IS NULL AND isArchived = 0 AND isVault = 0
-        ORDER BY createdAt DESC
+        ORDER BY isPinned DESC, createdAt DESC
         """
     )
     fun observeMainFeed(): Flow<List<SavedItemEntity>>
@@ -309,6 +309,9 @@ interface SavedItemDao {
 
     @Query("UPDATE saved_items SET isVault = :isVault, updatedAt = :now WHERE id IN (:ids)")
     suspend fun setVaultForIds(ids: List<Long>, isVault: Boolean, now: Long)
+
+    @Query("UPDATE saved_items SET isPinned = :pinned, updatedAt = :now WHERE id IN (:ids)")
+    suspend fun setPinnedForIds(ids: List<Long>, pinned: Boolean, now: Long)
 
     @Query(
         """
