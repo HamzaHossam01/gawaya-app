@@ -448,4 +448,12 @@
     <string name="action_to_secret_vault">الخزنة السرية</string>
     <string name="action_to_personal_folder">المجلد الشخصي</string>
     <string name="detail_moved_to_folder">اتنقلت للمجلد الشخصي</string>
+    <string name="settings_ai_section">الذكاء الاصطناعي</string>
+    <string name="settings_ai_title">الذكاء الاصطناعي على الجهاز</string>
+    <string name="settings_ai_state_ready">جاهز وشغّال على جهازك</string>
+    <string name="settings_ai_state_downloading">بيتنزّل… %1$d%%</string>
+    <string name="settings_ai_state_off">مش متسطّب — تنزيل مرة واحدة (%1$s)</string>
+    <string name="archive_confirm_title">أرشفة العنصر؟</string>
+    <string name="archive_confirm_body">هيتشال من القايمة ويفضل في الأرشيف، وتقدر ترجّعه في أي وقت.</string>
+    <string name="tutorial_skip_tour">تخطي الشرح والدخول على طول</string>
 </resources>
