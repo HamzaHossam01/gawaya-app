@@ -30,6 +30,7 @@ import com.example.gawaya.data.AppLanguage
 import com.example.gawaya.data.ArabicNormalizer
 import com.example.gawaya.data.DateBucket
 import com.example.gawaya.data.ItemType
+import com.example.gawaya.data.SortOrder
 import com.example.gawaya.data.LinkKind
 import com.example.gawaya.data.MatchSource
 import java.text.DateFormat
@@ -258,10 +259,17 @@ fun dateBucketFor(timestamp: Long, now: Long = System.currentTimeMillis()): Date
 
 @Composable
 fun DateBucket.labelRes(): Int = when (this) {
+    DateBucket.PINNED -> R.string.section_pinned
     DateBucket.TODAY -> R.string.date_today
     DateBucket.YESTERDAY -> R.string.date_yesterday
     DateBucket.LAST_WEEK -> R.string.date_last_week
     DateBucket.OLDER -> R.string.date_older
+}
+
+fun SortOrder.labelRes(): Int = when (this) {
+    SortOrder.NEWEST -> R.string.sort_newest
+    SortOrder.OLDEST -> R.string.sort_oldest
+    SortOrder.TITLE -> R.string.sort_title_az
 }
 
 @Composable
