@@ -32,6 +32,12 @@
     <string name="action_collection">مجموعة</string>
     <string name="action_reminder">تذكير</string>
     <string name="action_archive">أرشفة</string>
+    <string name="action_pin">تثبيت</string>
+    <string name="action_unpin">إلغاء التثبيت</string>
+    <string name="section_pinned">مثبتة</string>
+    <string name="sort_newest">الأحدث أولاً</string>
+    <string name="sort_oldest">الأقدم أولاً</string>
+    <string name="sort_title_az">أبجدي (أ-ي)</string>
     <string name="action_unarchive">إلغاء الأرشفة</string>
     <string name="action_move_to_vault">نقل للأمانات</string>
     <string name="action_remove_from_vault">إخراج من الأمانات</string>
