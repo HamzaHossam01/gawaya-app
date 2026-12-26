@@ -456,4 +456,10 @@
     <string name="archive_confirm_title">أرشفة العنصر؟</string>
     <string name="archive_confirm_body">هيتشال من القايمة ويفضل في الأرشيف، وتقدر ترجّعه في أي وقت.</string>
     <string name="tutorial_skip_tour">تخطي الشرح والدخول على طول</string>
+    <string name="settings_backup_now">نسخ احتياطي الآن</string>
+    <string name="settings_backup_now_desc">بيكتب نسخة جديدة في الفولدر اللي اخترته على طول</string>
+    <string name="settings_backup_now_running">بياخد نسخة…</string>
+    <string name="settings_backup_now_done">النسخة اتحفظت في الفولدر</string>
+    <string name="settings_backup_now_no_folder">اختار فولدر النسخ الاحتياطي الأول</string>
+    <string name="settings_backup_now_failed">النسخة فشلت — شوف الفولدر والمساحة الفاضية</string>
 </resources>
