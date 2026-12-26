@@ -93,9 +93,7 @@ appId: com.gawaya.app
 - assertVisible: "نسخ"
 - tapOn: "نسخ"
 - takeScreenshot: 31_detail_copied
-- tapOn:
-    id: "detail_archive_button"
-    optional: true
+- tapOn: "أرشفة"
 - waitForAnimationToEnd
 - assertVisible: "أرشفة العنصر؟"
 - takeScreenshot: 31b_archive_confirm
