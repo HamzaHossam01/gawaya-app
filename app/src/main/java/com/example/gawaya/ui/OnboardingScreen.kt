@@ -101,9 +101,10 @@ fun OnboardingScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.tutorial_step, page + 1, totalPages),
-                    // The "current / total" pair is a number expression: force LTR so RTL layout
-                    // renders "1 / 9" instead of flipping it to "9 / 1".
+                    // "current / total" is a number expression. TextDirection alone did not stop
+                    // RTL from swapping the two numbers, so wrap the pair in a Unicode LTR isolate
+                    // (LRI ... PDI) as well: that pins the visual order to "1 / 9".
+                    text = "\u2066" + stringResource(R.string.tutorial_step, page + 1, totalPages) + "\u2069",
                     style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
