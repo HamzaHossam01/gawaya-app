@@ -455,6 +455,61 @@ class BackupManager(
         }
     }
 
+    /** Outcome of a user-triggered backup from Settings. */
+    enum class ManualBackupResult { OK, NO_FOLDER, FOLDER_BROKEN, FAILED }
+
+    /**
+     * Runs a backup right now, ignoring the once-a-day guard. Used by the "Back up now" row in
+     * Settings. Writes today's file first and only then drops older auto-backups, and compares
+     * against the name the provider actually created so a "(1)" duplicate never deletes itself.
+     */
+    suspend fun runManualBackup(prefs: GawayaPreferences): ManualBackupResult = withContext(Dispatchers.IO) {
+        val state = prefs.getOnce()
+        val folderUriStr = state.autoBackupFolderUri ?: return@withContext ManualBackupResult.NO_FOLDER
+        try {
+            val dir = DocumentFile.fromTreeUri(context, Uri.parse(folderUriStr))
+            if (dir == null || !dir.canWrite()) {
+                prefs.setAutoBackupBroken(true)
+                return@withContext ManualBackupResult.FOLDER_BROKEN
+            }
+
+            val today = LocalDate.now().toString()
+            val bytes = buildArchiveBytes(password = null)
+            val fileName = "gawaya_backup_$today.gawaya"
+
+            val target = dir.createFile("application/octet-stream", fileName)
+                ?: return@withContext ManualBackupResult.FAILED
+            val createdName = target.name
+            val written = runCatching {
+                context.contentResolver.openOutputStream(target.uri)?.use { out ->
+                    out.write(bytes)
+                    out.flush()
+                    true
+                } ?: false
+            }.getOrDefault(false)
+
+            if (!written || target.length() <= 0L) {
+                runCatching { target.delete() }
+                return@withContext ManualBackupResult.FAILED
+            }
+
+            dir.listFiles().forEach { f ->
+                val name = f.name ?: return@forEach
+                if (name.startsWith("gawaya_backup_") && name.endsWith(".gawaya") &&
+                    name != fileName && name != createdName
+                ) {
+                    runCatching { f.delete() }
+                }
+            }
+
+            prefs.setAutoBackupBroken(false)
+            prefs.setLastAutoBackupDate(today)
+            ManualBackupResult.OK
+        } catch (_: Throwable) {
+            ManualBackupResult.FAILED
+        }
+    }
+
     companion object {
         /**
          * Pure Zip Slip protection validator (unit-tested).
