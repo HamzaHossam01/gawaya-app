@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
 import com.example.gawaya.data.AppLanguage
 import com.example.gawaya.data.AppPrefs
+import com.example.gawaya.data.BackupManager
 import com.example.gawaya.data.CardBarcodeFormat
 import com.example.gawaya.data.CardEntity
 import com.example.gawaya.data.CardType
@@ -342,6 +343,13 @@ class GawayaViewModel(val repository: GawayaRepository) : ViewModel() {
             if (uri != null) {
                 repository.backupManager.runDailyAutoBackupIfNeeded(repository.preferences)
             }
+        }
+    }
+
+    fun backupNow(onResult: (BackupManager.ManualBackupResult) -> Unit) {
+        viewModelScope.launch {
+            val result = repository.backupManager.runManualBackup(repository.preferences)
+            onResult(result)
         }
     }
 
