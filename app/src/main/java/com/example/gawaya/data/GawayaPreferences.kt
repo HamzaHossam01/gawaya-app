@@ -22,6 +22,7 @@ data class AppPrefs(
     val autoBackupFolderUri: String? = null,
     val lastAutoBackupDate: String? = null,
     val autoBackupBroken: Boolean = false,
+    val sortOrder: SortOrder = SortOrder.NEWEST,
     val dismissedHints: Set<String> = emptySet(),
     val recentSearches: List<String> = emptyList(),
     val vaultLockDelay: VaultLockDelay = VaultLockDelay.THIRTY_SECONDS,
@@ -39,6 +40,7 @@ class GawayaPreferences(private val context: Context) {
         val AUTO_BACKUP_FOLDER_URI = stringPreferencesKey("auto_backup_folder_uri")
         val LAST_AUTO_BACKUP_DATE = stringPreferencesKey("last_auto_backup_date")
         val AUTO_BACKUP_BROKEN = booleanPreferencesKey("auto_backup_broken")
+        val SORT_ORDER = stringPreferencesKey("sort_order")
         val DISMISSED_HINTS = stringSetPreferencesKey("dismissed_hints")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
         val VAULT_LOCK_DELAY = stringPreferencesKey("vault_lock_delay")
@@ -61,6 +63,7 @@ class GawayaPreferences(private val context: Context) {
             autoBackupFolderUri = p[Keys.AUTO_BACKUP_FOLDER_URI],
             lastAutoBackupDate = p[Keys.LAST_AUTO_BACKUP_DATE],
             autoBackupBroken = p[Keys.AUTO_BACKUP_BROKEN] ?: false,
+            sortOrder = SortOrder.fromString(p[Keys.SORT_ORDER]),
             dismissedHints = p[Keys.DISMISSED_HINTS] ?: emptySet(),
             recentSearches = recentList,
             vaultLockDelay = VaultLockDelay.fromString(p[Keys.VAULT_LOCK_DELAY] ?: VaultLockDelay.THIRTY_SECONDS.name),
@@ -103,6 +106,10 @@ class GawayaPreferences(private val context: Context) {
      */
     suspend fun setAutoBackupBroken(broken: Boolean) {
         context.gawayaDataStore.edit { it[Keys.AUTO_BACKUP_BROKEN] = broken }
+    }
+
+    suspend fun setSortOrder(order: SortOrder) {
+        context.gawayaDataStore.edit { it[Keys.SORT_ORDER] = order.name }
     }
 
     suspend fun setLastAutoBackupDate(dateIso: String?) {
