@@ -462,4 +462,8 @@
     <string name="settings_backup_now_done">النسخة اتحفظت في الفولدر</string>
     <string name="settings_backup_now_no_folder">اختار فولدر النسخ الاحتياطي الأول</string>
     <string name="settings_backup_now_failed">النسخة فشلت — شوف الفولدر والمساحة الفاضية</string>
+    <string name="delete_confirm_title">حذف العنصر؟</string>
+    <string name="delete_confirm_body_item">«%1$s» هيتشال من المحفوظات ويروح سلة المحذوفات، ويفضل هناك ٣٠ يوم قبل المسح النهائي.</string>
+    <string name="delete_confirm_title_bulk">حذف %1$d عنصر؟</string>
+    <string name="delete_confirm_body_bulk">هيروحوا سلة المحذوفات ويفضلوا هناك ٣٠ يوم قبل المسح النهائي.</string>
 </resources>
