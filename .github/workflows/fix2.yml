@@ -1,0 +1,35 @@
+name: fix2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repair repository state
+        run: |
+          set -x
+          git rm -f app/src/main/res/values-ar/strings-ar.xml.bak || true
+          git rm -f "app/build.gradle (2).kts" || true
+          python3 - <<'PY'
+import io
+p = 'app/build.gradle.kts'
+s = io.open(p, encoding='utf-8').read()
+start = s.find('  // Editor/backup copies must never reach the resource merger')
+if start != -1:
+    end = s.find('  defaultConfig {', start)
+    s = s[:start] + s[end:]
+    io.open(p, 'w', encoding='utf-8').write(s)
+    print('removed sourceSets block')
+else:
+    print('sourceSets block not found')
+PY
+          git config user.name gawaya-bot
+          git config user.email gawaya-bot@users.noreply.github.com
+          git add -A
+          git status --short
+          git commit -m "Clean stray files and restore build.gradle.kts" || echo "nothing to commit"
+          git push origin HEAD:main || git push
+          git log --oneline -3
