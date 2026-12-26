@@ -27,14 +27,14 @@ jobs:
           set -euo pipefail
           mkdir -p app/src/main/assets/tessdata app/src/main/res/font
           tb=https://github.com/tesseract-ocr/tessdata_fast/raw/main
-          curl -fsSL "$tb/ara.traineddata" -o app/src/main/assets/tessdata/ara.traineddata
-          curl -fsSL "$tb/eng.traineddata" -o app/src/main/assets/tessdata/eng.traineddata
+          curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 20 "$tb/ara.traineddata" -o app/src/main/assets/tessdata/ara.traineddata
+          curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 20 "$tb/eng.traineddata" -o app/src/main/assets/tessdata/eng.traineddata
           fb=https://github.com/google/fonts/raw/main
           for w in Regular Medium SemiBold Bold; do
             low=$(echo "$w" | tr 'A-Z' 'a-z')
-            curl -fsSL "$fb/ofl/ibmplexsansarabic/IBMPlexSansArabic-$w.ttf" -o "app/src/main/res/font/ibm_plex_sans_arabic_$low.ttf"
+            curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 20 "$fb/ofl/ibmplexsansarabic/IBMPlexSansArabic-$w.ttf" -o "app/src/main/res/font/ibm_plex_sans_arabic_$low.ttf"
           done
-          curl -fsSL "$fb/ofl/amiri/Amiri-Bold.ttf" -o app/src/main/res/font/amiri.ttf
+          curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 20 "$fb/ofl/amiri/Amiri-Bold.ttf" -o app/src/main/res/font/amiri.ttf
           ls -l app/src/main/assets/tessdata app/src/main/res/font
       - name: Build on-device whisper.cpp library
         run: |
