@@ -75,7 +75,8 @@ jobs:
         continue-on-error: true
         run: |
           set -u
-          BASE=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented
+          BASE1=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented
+          BASE2=https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented
           for V in 14-robolectric-10818077-i7 16-robolectric-13785805-i7 16-robolectric-13921718-i7; do
             DIR="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
             JAR="$DIR/android-all-instrumented-$V.jar"
@@ -83,7 +84,10 @@ jobs:
             if [ -s "$JAR" ]; then echo "already have $V"; continue; fi
             for attempt in 1 2 3 4 5; do
               echo "fetch $V attempt $attempt"
-              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE/$V/android-all-instrumented-$V.jar"; then
+              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE1/$V/android-all-instrumented-$V.jar"; then
+                break
+              fi
+              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE2/$V/android-all-instrumented-$V.jar"; then
                 break
               fi
               sleep 15
