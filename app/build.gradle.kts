@@ -12,6 +12,14 @@ android {
   namespace = "com.example"
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
+  // Editor/backup copies must never reach the resource merger (a stray *.bak inside res/
+  // fails the build with "The file name must end with .xml").
+  sourceSets {
+    getByName("main") {
+      res.exclude("**/*.bak", "**/*.orig", "**/*.tmp", "**/*.swp")
+    }
+  }
+
   defaultConfig {
     applicationId = "com.gawaya.app"
     minSdk = 26
