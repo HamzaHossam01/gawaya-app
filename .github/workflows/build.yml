@@ -174,15 +174,15 @@ jobs:
         run: |
           set -euo pipefail
           REL=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          cp "$REL" "$RUNNER_TEMP/Gawaya-10.apk"
-          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-10.apk")"
-          (cd "$RUNNER_TEMP" && sha256sum Gawaya-10.apk > Gawaya-10.apk.sha256 && cat Gawaya-10.apk.sha256)
-          if ! gh release view v10 >/dev/null 2>&1; then
-            gh release create v10 --draft --title "Gowaya v10" --target "$GITHUB_SHA" \
-              --notes "Gowaya v10"
+          cp "$REL" "$RUNNER_TEMP/Gawaya-11.apk"
+          echo "asset bytes: $(stat -c%s "$RUNNER_TEMP/Gawaya-11.apk")"
+          (cd "$RUNNER_TEMP" && sha256sum Gawaya-11.apk > Gawaya-11.apk.sha256 && cat Gawaya-11.apk.sha256)
+          if ! gh release view v11 >/dev/null 2>&1; then
+            gh release create v11 --draft --title "Gowaya v11" --target "$GITHUB_SHA" \
+              --notes "Gowaya v11"
           fi
-          gh release upload v10 "$RUNNER_TEMP/Gawaya-10.apk" "$RUNNER_TEMP/Gawaya-10.apk.sha256" --clobber
-          gh release view v10 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
+          gh release upload v11 "$RUNNER_TEMP/Gawaya-11.apk" "$RUNNER_TEMP/Gawaya-11.apk.sha256" --clobber
+          gh release view v11 --json url,assets --jq '.url, (.assets[] | .name + " " + (.size|tostring))'
 
   emulator:
     needs: build
