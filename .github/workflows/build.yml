@@ -70,7 +70,26 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ runner.os }}-4.16.1-android-all
+          key: robolectric-${{ runner.os }}-4.16.1-android-all-v2
+      - name: Prefetch Robolectric android-all jars
+        continue-on-error: true
+        run: |
+          set -u
+          BASE=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented
+          for V in 14-robolectric-10818077-i7 16-robolectric-13785805-i7 16-robolectric-13921718-i7; do
+            DIR="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+            JAR="$DIR/android-all-instrumented-$V.jar"
+            mkdir -p "$DIR"
+            if [ -s "$JAR" ]; then echo "already have $V"; continue; fi
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $V attempt $attempt"
+              if curl -fsSL --retry 3 --retry-all-errors --max-time 600 -o "$JAR" "$BASE/$V/android-all-instrumented-$V.jar"; then
+                break
+              fi
+              sleep 15
+            done
+            ls -l "$JAR" 2>/dev/null || echo "MISSING $V"
+          done
       - name: Unit tests and lint
         run: |
           set -o pipefail
