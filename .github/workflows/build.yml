@@ -66,23 +66,32 @@ jobs:
             -in "$RUNNER_TEMP/ks.enc" \
             -out "$RUNNER_TEMP/gawaya-upload.jks" \
             -pass pass:"$KEYSTORE_PASSPHRASE"
+      - name: Cache Robolectric android-all jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-4.16.1-android-all
       - name: Unit tests and lint
         run: |
           set -o pipefail
           : > test-lint.log
           run_tests() { gradle :app:test :app:lint --no-daemon --stacktrace 2>&1 | tee -a test-lint.log; }
-          if run_tests; then
-            exit 0
-          fi
           # Robolectric pulls its android-all jar from Maven at test time. A flaky network
-          # pull fails the whole test class without touching our code, so retry once in
-          # that case only; a real failure still fails the build.
-          if grep -qE "MavenArtifactFetcher|Could not (resolve|download)|Failed to fetch|HttpURLConnection" test-lint.log; then
-            echo "--- Robolectric artifact download failed; retrying the tests once ---"
-            run_tests
-          else
-            exit 1
-          fi
+          # pull fails the whole test class without touching our code, so retry that case
+          # up to four times with a pause; a real failure still fails the build.
+          for attempt in 1 2 3 4; do
+            if run_tests; then
+              exit 0
+            fi
+            if grep -qE "MavenArtifactFetcher|Could not (resolve|download)|Failed to fetch|HttpURLConnection" test-lint.log; then
+              echo "--- Robolectric artifact download failed (attempt $attempt); retrying in 20s ---"
+              sleep 20
+            else
+              exit 1
+            fi
+          done
+          echo "--- unit tests still failing after 4 attempts ---"
+          exit 1
       - name: Upload test and lint log
         if: always()
         uses: actions/upload-artifact@v4
