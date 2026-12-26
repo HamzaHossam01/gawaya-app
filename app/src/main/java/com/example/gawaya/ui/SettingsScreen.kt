@@ -43,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +67,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.BuildConfig
 import com.example.R
+import com.example.gawaya.ai.AiDownloader
+import com.example.gawaya.ai.AiModels
 import com.example.gawaya.bubble.FloatingBubbleService
 import com.example.gawaya.data.AppLanguage
 import com.example.gawaya.data.AppPrefs
@@ -125,6 +128,7 @@ fun SettingsScreen(
     var showImportConfirmDialog by remember { mutableStateOf(false) }
     var showEraseDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showAiSetup by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled())
     }
@@ -280,6 +284,33 @@ fun SettingsScreen(
                     onSelect = onLanguageChange,
                     optionTestTag = { "lang_${it.code}" },
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                )
+                SettingsDivider()
+            }
+
+            // On-device AI: always-visible entry point with live state
+            item {
+                SettingsSectionTitle(stringResource(R.string.settings_ai_section))
+                val aiBytesMap by AiDownloader.bytes.collectAsState()
+                val aiRunning by AiDownloader.running.collectAsState()
+                val aiSpecs = AiModels.all()
+                val aiReadyCount = aiSpecs.count { AiModels.isReady(context, it) }
+                val aiTotal = AiModels.totalDownloadBytes()
+                val aiFetched = aiBytesMap.values.sum()
+                val aiPercent = if (aiTotal > 0L) {
+                    ((aiFetched * 100L) / aiTotal).toInt().coerceIn(0, 100)
+                } else {
+                    0
+                }
+                SettingsActionRow(
+                    title = stringResource(R.string.settings_ai_title),
+                    subtitle = when {
+                        aiReadyCount == aiSpecs.size -> stringResource(R.string.settings_ai_state_ready)
+                        aiRunning -> stringResource(R.string.settings_ai_state_downloading, aiPercent)
+                        else -> stringResource(R.string.settings_ai_state_off, formatBytes(aiTotal, isArabic))
+                    },
+                    onClick = { showAiSetup = true },
+                    testTag = "settings_ai_btn"
                 )
                 SettingsDivider()
             }
@@ -633,6 +664,10 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (showAiSetup) {
+        AiSetupDialog(isArabic = isArabic, onDismiss = { showAiSetup = false })
     }
 
     if (showBubbleDialog) {
