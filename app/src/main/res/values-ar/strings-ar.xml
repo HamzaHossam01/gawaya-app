@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">جوايا</string>
+    <string name="app_latin_name">Gawaya</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_saved">المحفوظات</string>
+    <string name="tab_collections">المجموعات</string>
+    <string name="tab_vault">الأمانات</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_line_1">نوتس ولينكات وصور، في مكان واحد على جهازك</string>
+    <string name="onboarding_line_2">مفيش حساب، ومفيش حاجة بتطلع من الموبايل</string>
+    <string name="onboarding_language_label">اللغة</string>
+    <string name="onboarding_lang_ar">عربي</string>
+    <string name="onboarding_lang_en">إنجليزي</string>
+    <string name="onboarding_permissions_title">الأذونات اللي ممكن تحتاجها</string>
+    <string name="onboarding_perm_notifications">الإشعارات: للتذكيرات بس</string>
+    <string name="onboarding_perm_biometric">البصمة أو رمز الجهاز: لقفل الأمانات</string>
+    <string name="onboarding_perm_overlay">الظهور فوق التطبيقات: للفقاعة العائمة لو شغّلتها</string>
+    <string name="onboarding_start">ابدأ</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_restore">استرجاع</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_open">فتح</string>
+    <string name="action_collection">مجموعة</string>
+    <string name="action_reminder">تذكير</string>
+    <string name="action_archive">أرشفة</string>
+    <string name="action_pin">تثبيت</string>
+    <string name="action_unpin">إلغاء التثبيت</string>
+    <string name="section_pinned">مثبتة</string>
+    <string name="sort_newest">الأحدث أولاً</string>
+    <string name="sort_oldest">الأقدم أولاً</string>
+    <string name="sort_title_az">أبجدي (أ-ي)</string>
+    <string name="action_unarchive">إلغاء الأرشفة</string>
+    <string name="action_move_to_vault">نقل للأمانات</string>
+    <string name="action_remove_from_vault">إخراج من الأمانات</string>
+    <string name="action_filter">تصفية</string>
+    <string name="action_clear_filter">مسح</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_paste_link">الصق الرابط: %1$s</string>
+    <string name="action_import_photos">استيراد صور</string>
+    <string name="action_take_photo">تصوير</string>
+    <string name="action_pick_file">اختيار ملف</string>
+    <string name="action_clear_reminder">إلغاء التذكير</string>
+
+    <!-- Search & Filters -->
+    <string name="search_hint">دور في جوايا…</string>
+    <string name="filter_all">الكل</string>
+    <string name="type_note">نص</string>
+    <string name="type_link">رابط</string>
+    <string name="type_image">صورة</string>
+    <string name="type_video">فيديو</string>
+    <string name="type_file">ملف</string>
+    <string name="period_any">أي وقت</string>
+    <string name="period_week">آخر أسبوع</string>
+    <string name="period_month">آخر شهر</string>
+    <string name="period_year">آخر سنة</string>
+
+    <!-- Empty States -->
+    <string name="empty_saved">لسه مفيش حاجة محفوظة</string>
+    <string name="empty_saved_action">احفظ أول حاجة</string>
+    <string name="empty_search">مفيش نتايج مطابقة</string>
+    <string name="empty_search_action">مسح البحث</string>
+    <string name="empty_collection">المجموعة فاضية</string>
+    <string name="empty_collection_action">الرجوع للمجموعات</string>
+    <string name="empty_vault">الأمانات فاضية</string>
+    <string name="empty_vault_action">احفظ في الأمانات</string>
+    <string name="empty_archive">الأرشيف فاضي</string>
+    <string name="empty_trash">السلة فاضية</string>
+    <string name="empty_custom_collections">لسه مفيش مجموعات خاصة</string>
+
+    <!-- Quick Save -->
+    <string name="quick_save_title">حفظ سريع</string>
+    <string name="quick_save_content_hint">اكتب ملاحظة أو الصق رابط…</string>
+    <string name="quick_save_title_hint">عنوان (اختياري)</string>
+    <string name="quick_save_tags_hint">وسوم مفصولة بفاصلة</string>
+    <string name="quick_save_private">حفظ في الأمانات</string>
+    <string name="quick_save_saved">اتحفظ</string>
+    <string name="quick_save_multiple_count">جاهز لحفظ %1$d عنصر</string>
+    <string name="quick_save_empty_error">اكتب حاجة أو اختار ملف الأول</string>
+    <string name="no_collection">بدون مجموعة</string>
+
+    <!-- Item Detail -->
+    <string name="detail_copied">اتنسخ</string>
+    <string name="detail_ocr_label">كلام مستخرج من الصورة</string>
+    <string name="detail_tags_label">الوسوم</string>
+    <string name="detail_reminder_label">تذكير</string>
+    <string name="detail_file_size">الحجم: %1$s</string>
+    <string name="detail_deleted_msg">اتنقل لسلة المحذوفات</string>
+    <string name="detail_archived_msg">اتنقل للأرشيف</string>
+    <string name="detail_unarchived_msg">رجع للمحفوظات</string>
+    <string name="detail_vault_added">اتنقل للأمانات</string>
+    <string name="detail_vault_removed">خرج من الأمانات</string>
+    <string name="detail_open_error">مفيش تطبيق يفتح الملف ده</string>
+    <string name="detail_edit_title">تعديل</string>
+    <string name="detail_archived_badge">مؤرشف</string>
+    <string name="detail_private_badge">خاص</string>
+
+    <!-- Collections -->
+    <string name="collections_auto_header">تلقائي</string>
+    <string name="collections_custom_header">مجموعاتك</string>
+    <string name="collections_uncategorized">بلا تصنيف</string>
+    <string name="collections_last_week">آخر أسبوع</string>
+    <string name="collections_images">الصور</string>
+    <string name="collections_links">الروابط</string>
+    <string name="collections_archive">الأرشيف</string>
+    <string name="collections_trash">سلة المحذوفات</string>
+    <string name="collections_new">مجموعة جديدة</string>
+    <string name="collections_name_hint">اسم المجموعة</string>
+    <string name="collections_count">%1$d</string>
+    <string name="collections_delete_title">حذف المجموعة</string>
+    <string name="collections_delete_msg">الحاجات اللي جواها مش هتتمسح، هتفضل في «بلا تصنيف».</string>
+
+    <!-- Multi-select -->
+    <string name="selected_count">تم تحديد %1$d</string>
+
+    <!-- Vault -->
+    <string name="vault_locked_title">الأمانات مقفولة</string>
+    <string name="vault_unlock_btn">افتح بالبصمة</string>
+    <string name="vault_prompt_title">فتح الأمانات</string>
+    <string name="vault_prompt_subtitle">أكد هويتك عشان تشوف حاجاتك الخاصة</string>
+    <string name="vault_lock_now">اقفل</string>
+    <string name="vault_auth_unavailable">مفيش بصمة أو رمز قفل على الجهاز</string>
+    <string name="vault_auth_failed">مقدرتش أتأكد من الهوية</string>
+
+    <!-- Reminders -->
+    <string name="notification_channel_name">تذكيرات جوايا</string>
+    <string name="notification_channel_desc">إشعارات التذكير للحاجات المحفوظة</string>
+    <string name="reminder_title">ضبط تذكير</string>
+    <string name="reminder_in_1_hour">بعد ساعة</string>
+    <string name="reminder_tomorrow_morning">بكرة الصبح</string>
+    <string name="reminder_next_week">الأسبوع الجاي</string>
+    <string name="reminder_repeat_label">التكرار</string>
+    <string name="repeat_none">مرة واحدة</string>
+    <string name="repeat_daily">كل يوم</string>
+    <string name="repeat_weekly">كل أسبوع</string>
+    <string name="repeat_monthly">كل شهر</string>
+    <string name="reminder_snooze_10">بعد ١٠ دقايق</string>
+    <string name="reminder_permission_needed">محتاج إذن الإشعارات عشان التذكير يوصلك</string>
+
+    <!-- Relative Time -->
+    <string name="time_now">دلوقتي</string>
+    <string name="time_minutes">من %1$d دقيقة</string>
+    <string name="time_hours">من %1$d ساعة</string>
+    <string name="time_yesterday">امبارح</string>
+    <string name="time_days">من %1$d أيام</string>
+
+    <!-- Floating Bubble & Widget -->
+    <string name="bubble_title">الفقاعة العائمة</string>
+    <string name="bubble_desc">احفظ أي لينك بضغطة واحدة فوق أي تطبيق</string>
+    <string name="bubble_permission_title">إذن الظهور فوق التطبيقات</string>
+    <string name="bubble_permission_msg">اسمح لجوايا بالظهور فوق التطبيقات عشان الفقاعة تشتغل. تقدر تقفلها في أي وقت، ومفيش حاجة بتخرج من جهازك.</string>
+    <string name="bubble_permission_grant">فتح الإعدادات</string>
+    <string name="bubble_saved_toast">اتحفظ في جوايا</string>
+    <string name="bubble_empty_toast">الحافظة فاضية</string>
+    <string name="bubble_notification_text">الفقاعة العائمة شغالة</string>
+    <string name="bubble_dismiss_label">اسحب هنا عشان تقفلها</string>
+    <string name="widget_hint">اكتب حاجة هنا…</string>
+    <string name="widget_description">حفظ سريع في جوايا</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme_system">تلقائي</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_backup">النسخ الاحتياطي</string>
+    <string name="settings_export">تصدير ملف Gawaya</string>
+    <string name="settings_import">استيراد ملف Gawaya</string>
+    <string name="settings_auto_backup">نسخة احتياطية يومية</string>
+    <string name="settings_auto_backup_desc">حفظ نسخة تلقائية كل يوم في مجلد تختاره</string>
+    <string name="settings_auto_backup_off">مقفولة</string>
+    <string name="settings_auto_backup_needs_permission">الوصول للفولدر اتلغى — اختار الفولدر تاني</string>
+    <string name="settings_auto_backup_last">آخر نسخة: %1$s</string>
+    <string name="settings_reminders">التذكيرات</string>
+    <string name="settings_reminders_enabled">الإشعارات شغالة</string>
+    <string name="settings_reminders_disabled">الإشعارات مقفولة</string>
+    <string name="settings_reminders_active_count">شغال %1$d تذكير</string>
+    <string name="settings_storage">المساحة المستخدمة</string>
+    <string name="settings_storage_breakdown">بيانات: %1$s — ملفات: %2$s</string>
+    <string name="settings_trash">سلة المحذوفات (%1$d)</string>
+    <string name="settings_trash_note">الحاجات بتتمسح نهائيًا بعد ٣٠ يوم</string>
+    <string name="settings_empty_trash">تفريغ السلة</string>
+    <string name="settings_erase_all">مسح كل البيانات</string>
+    <string name="settings_erase_title">مسح كل البيانات</string>
+    <string name="settings_erase_msg">هتمسح كل الملاحظات والصور والملفات نهائيًا. اكتب «%1$s» للتأكيد.</string>
+    <string name="settings_erase_confirm_word">جوايا</string>
+    <string name="settings_erase_done">اتمسح كل حاجة</string>
+    <string name="settings_about">عن التطبيق</string>
+
+    <!-- Backup Password Dialog -->
+    <string name="backup_encrypt_title">تشفير الملف</string>
+    <string name="backup_encrypt_hint">كلمة سر (اختياري)</string>
+    <string name="backup_decrypt_title">ملف محمي بكلمة سر</string>
+    <string name="backup_decrypt_hint">اكتب كلمة السر</string>
+    <string name="backup_export_done">تم حفظ النسخة بنجاح</string>
+    <string name="backup_import_done">اتضاف %1$d عنصر جديد وتم تجاهل %2$d مكرر</string>
+    <string name="backup_wrong_password">كلمة السر غلط أو الملف بايظ</string>
+    <string name="backup_error">حصلت مشكلة أثناء النسخ</string>
+    <string name="backup_continue">متابعة</string>
+
+    <!-- About -->
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_desc">تطبيقك الشخصي لحفظ وتنظيم الملاحظات والروابط والصور على جهازك بس، بدون حساب ولا إنترنت.</string>
+
+    <!-- First-time Hints (Short, natural Egyptian Arabic, single line) -->
+    <string name="hint_search">اكتب أي كلمة وهنلاقيها حتى لو من غير تشكيل أو همزات.</string>
+    <string name="hint_multiselect">اضغط مطوّل على أي عنصر عشان تختار أكتر من حاجة مع بعض.</string>
+    <string name="hint_vault">حاجات الأمانات مخفية ومش بتظهر في البحث إلا لما تفتح القفل.</string>
+    <string name="hint_backup">تقدر تحفظ نسخة احتياطية من كل حاجتك في ملف واحد من الإعدادات.</string>
+    <string name="hint_bubble">الفقاعة مقفولة، شغّلها من الإعدادات لو عايز تحفظ اللينكات بسرعة.</string>
+
+    <!-- Hardening Error Messages -->
+    <string name="error_storage_full">مفيش مساحة كافية على الجهاز للحفظ</string>
+    <string name="error_camera_permission">محتاج إذن الكاميرا عشان تقدر تصوّر</string>
+    <string name="error_camera_unavailable">الكاميرا مش متاحة على الجهاز دلوقتي</string>
+    <string name="error_file_save_failed">مقدرتش أحفظ الملف، جرب تاني</string>
+    <string name="error_share_read_failed">مقدرتش أفتح الملف المشترك</string>
+    <string name="error_backup_too_large">حجم الملف كبير على ذاكرة الجهاز، فضّي مساحة شوية</string>
+
+    <!-- Batch 3: Search, Grouping, Quick Save, Vault, Reminders, Import Preview -->
+    <string name="search_recent_header">آخر عمليات البحث</string>
+    <string name="search_clear_recent">مسح</string>
+    <string name="match_title">عنوان</string>
+    <string name="match_content">نص</string>
+    <string name="match_image_ocr">صورة</string>
+    <string name="match_link">رابط</string>
+    <string name="match_file">ملف</string>
+    <string name="match_tags">وسوم</string>
+    <string name="date_today">النهاردة</string>
+    <string name="date_yesterday">امبارح</string>
+    <string name="date_last_week">آخر أسبوع</string>
+    <string name="date_older">أقدم</string>
+    <string name="quick_save_duplicate_link">الرابط ده محفوظ عندك قبل كده</string>
+    <string name="action_undo">تراجع</string>
+    <string name="save_undone">اتلغى الحفظ</string>
+    <string name="vault_fallback_device_lock">استخدم رمز قفل الجهاز لو البصمة مش شغالة</string>
+    <string name="reminder_done_action">تم</string>
+    <string name="settings_open_notif_settings">فتح إعدادات الإشعارات</string>
+    <string name="settings_notif_warning">الإشعارات مقفولة، فعّلها عشان التذكيرات توصلك</string>
+    <string name="import_preview_title">استيراد نسخة</string>
+    <string name="import_preview_msg">هنضيف %1$d عنصر جديد وهنتجاهل %2$d مكرر. تحب تكمل؟</string>
+    <string name="import_preview_confirm">استيراد</string>
+    <string name="import_corrupt_file">الملف تالف أو مش ملف نسخة احتياطية من جوايا</string>
+    <string name="detail_zoom_hint">كبّر بصوابعك، أو اضغط مرتين للرجوع</string>
+
+    <!-- Batch 4: Vault Lock Delay & Open-Source Licenses -->
+    <string name="settings_vault_lock_delay">قفل الأمانات في الخلفية</string>
+    <string name="vault_lock_immediate">فورًا</string>
+    <string name="vault_lock_30s">٣٠ ثانية</string>
+    <string name="vault_lock_1m">دقيقة</string>
+    <string name="settings_vault_lock_note">بتتقفل فورًا لو قفلت التطبيق من مبدّل التطبيقات</string>
+    <string name="about_licenses_title">التراخيص والمصادر المفتوحة</string>
+    <string name="about_licenses_body">• خط آي بي إم بلكس عربي — رخصة الخط المفتوح\n• خط أميري — رخصة الخط المفتوح\n• محرك تسراكت لقراءة النصوص — رخصة أباتشي ٢.٠\n• حزم اللغتين العربية والإنجليزية — رخصة أباتشي ٢.٠</string>
+
+    <!-- Batch 5: Daily Speed Additions -->
+    <string name="ocr_copy_text">انسخ النص</string>
+    <string name="link_kind_youtube">يوتيوب</string>
+    <string name="link_kind_instagram">انستجرام</string>
+    <string name="link_kind_pdf">مستند</string>
+    <string name="link_kind_website">موقع</string>
+    <string name="qs_tile_label">حفظ في جوايا</string>
+    <string name="qs_tile_disabled_toast">فعّل بلاطة الحفظ من إعدادات جوايا الأول</string>
+    <string name="settings_qs_tile_title">بلاطة الحفظ السريع</string>
+    <string name="settings_qs_tile_desc">بلاطة في الإعدادات السريعة بتحفظ اللي في الحافظة بضغطة واحدة</string>
+    <string name="settings_qs_tile_add_btn">إضافة للوحة</string>
+    <string name="settings_qs_tile_add_hint">لو مظهرتش، اسحب لوحة الإعدادات السريعة واضغط تعديل وضيف «حفظ في جوايا».</string>
+    <string name="settings_weekly_summary_title">الملخص الأسبوعي</string>
+    <string name="settings_weekly_summary_desc">إشعار مرة في الأسبوع بعدد الحاجات اللي حفظتها</string>
+    <string name="weekly_summary_title">ملخصك الأسبوعي</string>
+    <string name="weekly_summary_body">حفظت %1$d حاجة الأسبوع ده</string>
+    <string name="action_export_md">تصدير نص منسق</string>
+    <string name="export_md_done">تم تصدير النص المنسق</string>
+    <string name="export_md_error">مقدرتش أصدّر النص المنسق</string>
+
+    <!-- Batch 11: Complete Feature Hints, About Promise & Debug Sample Data -->
+    <string name="about_offline_pill">١٠٠٪ على جهازك · بلا حساب · بلا إنترنت</string>
+    <string name="hint_collections">المجموعات اللي فوق بتترتب لوحدها، ومن هنا تقدر تعمل مجموعات جديدة.</string>
+    <string name="hint_detail">اضغط مطوّل على أي سطر عشان تحدد اللي تنسخه، أو اضبط تذكير من تحت.</string>
+    <string name="hint_quicksave">اكتب نوت أو حط لينك أو صور، والبحث هيقرأ أي كلام جوّاهم.</string>
+    <string name="hint_qs_tile">البلاطة بتحفظ اللي نسخته بضغطة واحدة من لوحة الإعدادات السريعة.</string>
+    <string name="settings_debug_section">أدوات التجربة</string>
+    <string name="settings_seed_debug_title">بيانات تجريبية</string>
+    <string name="settings_seed_debug_desc">إضافة ٥ عناصر لتجربة كل الشاشات</string>
+    <string name="settings_seed_debug_done">اتضافت ٥ عناصر تجريبية</string>
+
+    <!-- Card Wallet -->
+    <string name="tab_cards">الكروت</string>
+    <string name="cards_title">الكروت</string>
+    <string name="cards_empty_title">لسه مفيش كروت محفوظة</string>
+    <string name="cards_empty_desc">احفظ صور وش وضهر أي كارت مع الباركود بتاعه عشان تطلّعه بسرعة على الجهاز.</string>
+    <string name="cards_add_btn">إضافة كارت</string>
+    <string name="cards_edit_title">تعديل الكارت</string>
+    <string name="cards_new_title">كارت جديد</string>
+    <string name="card_name_label">اسم الكارت</string>
+    <string name="card_code_label">رقم أو نص الكارت</string>
+    <string name="card_type_label">نوع الكارت</string>
+    <string name="card_type_bank">بنك</string>
+    <string name="card_type_transit">مواصلات</string>
+    <string name="card_type_membership">عضوية</string>
+    <string name="card_type_gift">هدايا</string>
+    <string name="card_format_label">نوع الكود</string>
+    <string name="card_format_code128">كود ١٢٨</string>
+    <string name="card_format_qr">رمز مربع</string>
+    <string name="card_front_photo">صورة الوش</string>
+    <string name="card_back_photo">صورة الضهر</string>
+    <string name="card_pick_photo">اختيار صورة</string>
+    <string name="card_replace_photo">تغيير</string>
+    <string name="card_remove_photo">إزالة</string>
+    <string name="card_save_btn">حفظ الكارت</string>
+    <string name="card_delete_btn">حذف الكارت</string>
+    <string name="card_delete_confirm">تحب تحذف الكارت ده نهائيًا؟</string>
+    <string name="card_expand_barcode">تكبير بأقصى سطوع</string>
+    <string name="card_fullscreen_hint">اضغط في أي مكان عشان تقفل وترجع السطوع زي ما كان</string>
+    <string name="card_code128_ascii_warning">كود ١٢٨ بيقبل أرقام وحروف إنجليزية بس. حوّل إلى رمز مربع لو النص عربي.</string>
+    <string name="card_barcode_error">مقدرتش أولّد الكود من النص ده</string>
+    <string name="card_validation_error">اكتب اسم الكارت ونص الكود الأول</string>
+    <string name="card_saved_toast">اتحفظ الكارت</string>
+    <string name="card_no_photo">مفيش صورة</string>
+    <string name="card_close_fullscreen">إغلاق</string>
+
+    <!-- Voice Note to Tasks -->
+    <string name="voice_btn_label">ملاحظة صوتية</string>
+    <string name="voice_sheet_title">فويس نوت لمهام</string>
+    <string name="voice_start_btn">ابدأ الكلام</string>
+    <string name="voice_stop_btn">إيقاف</string>
+    <string name="voice_listening">بسمعك دلوقتي…</string>
+    <string name="voice_recording_fallback">التفريغ التلقائي مش متاح على جهازك — بسجّل الصوت نفسه عشان يفضل محفوظ عندك.</string>
+    <string name="voice_permission_needed">محتاجين إذن المايكروفون عشان نسجل صوتك محليًا على الجهاز.</string>
+    <string name="voice_permission_btn">السماح بالمايكروفون</string>
+    <string name="voice_honesty_notice">النص ده متسموع تلقائي ومحتاج مراجعة سريعة، والدقة بتعتمد على محرك الصوت الموجود في جهازك.</string>
+    <string name="voice_transcript_label">النص اللي اتسمع (تقدر تعدّله)</string>
+    <string name="voice_split_btn">قسّمه لمهام</string>
+    <string name="voice_tasks_header">المهام الناتجة (%1$d)</string>
+    <string name="voice_save_tasks_btn">حفظ المهام (%1$d)</string>
+    <string name="voice_tasks_saved">اتحفظت %1$d مهام</string>
+    <string name="voice_audio_fallback_title">تسجيل صوتي محفوظ</string>
+    <string name="voice_audio_fallback_body">التفريغ الصوتي مكنش متاح وقت التسجيل، فاتحفظ الملف الصوتي نفسه محليًا.</string>
+    <string name="voice_audio_saved_msg">التفريغ مشتغلش، بس حفظنا التسجيل الصوتي نفسه عشان مفيش حاجة تضيع.</string>
+    <string name="voice_record_failed_msg">التسجيل الصوتي مشتغلش على الجهاز ده. تقدر تكتب المهام بإيدك وتقسّمها هنا.</string>
+    <string name="voice_note_tag">صوتي</string>
+    <string name="voice_no_tasks_hint">اضغط ابدأ الكلام أو اكتب المهام مفصولة بفاصلة أو سطر جديد.</string>
+
+    <!-- Smarter Reminders -->
+    <string name="reminder_type_time">وقت</string>
+    <string name="reminder_type_location">مكان</string>
+    <string name="reminder_type_app_open">عند الفتح</string>
+    <string name="reminder_type_app_open_full">عند فتح التطبيق</string>
+    <string name="reminder_location_label">اسم المكان</string>
+    <string name="reminder_location_label_hint">مثال: الصيدلية أو الشغل</string>
+    <string name="reminder_location_lat">خط العرض</string>
+    <string name="reminder_location_lon">خط الطول</string>
+    <string name="reminder_location_radius">المسافة بالمتر</string>
+    <string name="reminder_use_current_location">مكاني دلوقتي</string>
+    <string name="reminder_location_permission_needed">محتاجين إذن الموقع أثناء استخدام التطبيق عشان نعرف لما تقرب من المكان.</string>
+    <string name="reminder_location_not_available">مقدرتش أحدد موقعك دلوقتي. تأكد إن الموقع شغال أو اكتب الإحداثيات بإيدك.</string>
+    <string name="reminder_location_invalid">اكتب إحداثيات صحيحة للمكان الأول.</string>
+    <string name="reminder_location_honesty_note">بدون تتبع في الخلفية أو إنترنت: التنبيه بيشتغل محليًا عبر نظام الجهاز وفحص الموقع وقت فتح التطبيق.</string>
+    <string name="reminder_app_open_desc">هيظهر لك تنبيه جوه جوايا أول ما تفتح التطبيق المرة الجاية.</string>
+    <string name="reminder_save_btn">حفظ التذكير</string>
+    <string name="reminder_cancel_btn">إلغاء التذكير</string>
+    <string name="reminder_manage_title">التذكيرات النشطة</string>
+    <string name="reminder_manage_desc">شوف كل التذكيرات (وقت / مكان / عند الفتح) والغي أي واحد</string>
+    <string name="reminder_empty_title">مفيش تذكيرات نشطة</string>
+    <string name="reminder_empty_desc">اضبط تذكير بوقت أو بمكان أو عند فتح التطبيق من أي عنصر محفوظ.</string>
+    <string name="reminder_app_open_dialog_title">تذكيرات عند فتح التطبيق</string>
+    <string name="reminder_location_alert_title">تذكير حسب المكان</string>
+    <string name="reminder_open_item">افتح العنصر</string>
+    <string name="reminder_dismiss">تمام</string>
+    <string name="reminder_radius_fmt">نطاق %1$d متر</string>
+    <string name="quicksave_screenshot_reminder_title">اتحفظت الصورة — تحب تحط لها تذكير؟</string>
+    <string name="quicksave_screenshot_skip">مش دلوقتي</string>
+
+    <!-- v8: notification channels, shortcuts, settings groups, tutorial -->
+    <string name="notif_channel_reminders_name">التذكيرات</string>
+    <string name="notif_channel_reminders_desc">تذكير بوقت أو مكان أو عند فتح التطبيق للحاجات اللي حفظتها</string>
+    <string name="notif_channel_weekly_name">ملخص الأسبوع</string>
+    <string name="notif_channel_weekly_desc">سطر واحد هادي آخر الأسبوع عن اللي حافظ عليه</string>
+    <string name="notif_channel_bubble_name">الفقاعة العائمة</string>
+    <string name="notif_channel_bubble_desc">بتظهر بس وقت ما تكون الفقاعة العائمة شغالة</string>
+    <string name="notif_channel_reminders_title_one">تذكير</string>
+    <string name="notif_channel_group_label">جوايا</string>
+
+    <string name="shortcut_new_short">حفظ</string>
+    <string name="shortcut_new_long">احفظ حاجة جديدة</string>
+    <string name="shortcut_vault_short">الأمانات</string>
+    <string name="shortcut_vault_long">افتح الأمانات</string>
+    <string name="shortcut_last_week_short">الأسبوع ده</string>
+    <string name="shortcut_last_week_long">اللي حفظته الأسبوع ده</string>
+    <string name="shortcut_search_short">بحث</string>
+    <string name="shortcut_search_long">دوّر في كل حاجة</string>
+
+    <string name="settings_group_look">الشكل واللغة</string>
+    <string name="settings_group_privacy">الخصوصية والقفل</string>
+    <string name="settings_group_capture">الحفظ السريع</string>
+    <string name="settings_group_reminders">التذكيرات</string>
+    <string name="settings_group_data">بياناتك</string>
+    <string name="settings_group_about">عن جوايا</string>
+    <string name="settings_tutorial_title">إزاي جوايا بيشتغل</string>
+    <string name="settings_tutorial_desc">جولة قصيرة على كل حاجة في التطبيق، تقدر تعيدها في أي وقت</string>
+
+    <string name="tutorial_skip">تخطي</string>
+    <string name="tutorial_next">التالي</string>
+    <string name="tutorial_back">رجوع</string>
+    <string name="tutorial_start">يلا نبدأ</string>
+    <string name="tutorial_done">تم</string>
+    <string name="tutorial_step">%1$d / %2$d</string>
+
+    <string name="tut_welcome_title">كل حاجة بتحافظ عليها في مكان واحد</string>
+    <string name="tut_welcome_body">ملاحظات وروابط وصور وملفات وكروت وباسوردات، كلها جوه التطبيق ده. مفيش حساب، مفيش كلاود، ومفيش حاجة بتطلع من موبايلك.</string>
+    <string name="tut_save_title">احفظ أي حاجة في لمستين</string>
+    <string name="tut_save_body">اكتبها، أو الزق لينك، أو اعمل مشاركة من أي تطبيق تاني. الفقاعة العائمة وبلاطة الإعدادات السريعة والويدجت بيحفظوا من غير ما تفتح جوايا.</string>
+    <string name="tut_search_title">بحث بالعربي زي ما بتكتب</string>
+    <string name="tut_search_body">البحث بيتجاهل الهمزات والتاء المربوطة والتشكيل، وبيدور كمان في الكلام اللي جوه صورك. وآخر بحثاتك على بعد لمسة.</string>
+    <string name="tut_collections_title">تنظيم من غير مجهود</string>
+    <string name="tut_collections_body">جوايا بيجمع اللي بتحفظه لوحده: روابط، صور، ملفات، الأسبوع ده، والأرشيف. وتقدر تعمل مجموعاتك بنفسك في أي وقت.</string>
+    <string name="tut_vault_title">الحاجات الخاصة، مقفولة</string>
+    <string name="tut_vault_body">أي حاجة تنقلها للأمانات بتختفي من القوايم العادية وبتفتح ببصمتك أو بقفل الجهاز بس. وبتتقفل لوحدها بعد الوقت اللي تختاره.</string>
+    <string name="tut_cards_title">الكروت والباركود</string>
+    <string name="tut_cards_body">احفظ كروت البنك والمواصلات والعضوية والهدايا بالباركود أو الـQR بتاعها، ومعاها صورة لكل وش. دوس على الكارت يطلعلك الكود ملء الشاشة عند الكاشير.</string>
+    <string name="tut_reminders_title">تذكيرات على مقاس يومك</string>
+    <string name="tut_reminders_body">فكّرني في وقت معين، أو لما أوصل مكان، أو أول ما أفتح التطبيق. وتقدر تأجّل ١٠ دقايق من الإشعار نفسه.</string>
+    <string name="tut_voice_title">اتكلم، وطلّع مهام</string>
+    <string name="tut_voice_body">سجّل فويس نوت وجوايا يكتبه على الموبايل، وبعدين يقسمه لمهام منفصلة تعدّلها قبل ما تحفظها.</string>
+    <string name="tut_ai_title">ذكاء اصطناعي جوه جهازك</string>
+    <string name="tut_ai_body">موديلين بيتنزّلوا مرة واحدة، حوالي ٥٠٠ ميجا، وبعد كده بيشتغلوا من غير نت: واحد للكلام وواحد للفهم. مفيش حاجة بتتبعت لأي مكان، والإنترنت مطلوب للتنزيل ده بس.</string>
+    <string name="tut_home_title">على الشاشة الرئيسية</string>
+    <string name="tut_home_body">دوس مطوّل على أيقونة جوايا تلاقي اختصارات، وضيف الويدجت تحفظ ملاحظة أو لينك من غير ما تفتح حاجة.</string>
+    <string name="tut_backup_title">بياناتك ملكك</string>
+    <string name="tut_backup_body">اطلع نسخة احتياطية مشفّرة بـAES-256 وقت ما تحب، ونزّلها على موبايل جديد. من غير الباسورد مفيش حد يفتحها، ولا إحنا.</string>
+    <string name="tut_permissions_title">إذنين بس، ومفيش أكتر</string>
+    <string name="tut_permissions_body">إذن الإشعارات عشان التذكيرات توصلك، والبصمة أو قفل الجهاز للأمانات. الاتنين اختياريين، وتقدر تغيّرهم بعدين من الإعدادات.</string>
+    <string name="tut_ready_title">كل حاجة جاهزة</string>
+    <string name="tut_ready_body">ابدأ بحاجة صغيرة: احفظ لينك، وبعد أسبوع دوّر عليه. دي الفكرة كلها.</string>
+
+    <!-- v8: secret vault + personal folder quick actions on any image -->
+    <string name="personal_folder_name">المجلد الشخصي</string>
+    <string name="action_to_secret_vault">الخزنة السرية</string>
+    <string name="action_to_personal_folder">المجلد الشخصي</string>
+    <string name="detail_moved_to_folder">اتنقلت للمجلد الشخصي</string>
+    <string name="settings_ai_section">الذكاء الاصطناعي</string>
+    <string name="settings_ai_title">الذكاء الاصطناعي على الجهاز</string>
+    <string name="settings_ai_state_ready">جاهز وشغّال على جهازك</string>
+    <string name="settings_ai_state_downloading">بيتنزّل… %1$d%%</string>
+    <string name="settings_ai_state_off">مش متسطّب — تنزيل مرة واحدة (%1$s)</string>
+    <string name="archive_confirm_title">أرشفة العنصر؟</string>
+    <string name="archive_confirm_body">هيتشال من القايمة ويفضل في الأرشيف، وتقدر ترجّعه في أي وقت.</string>
+    <string name="tutorial_skip_tour">تخطي الشرح والدخول على طول</string>
+    <string name="settings_backup_now">نسخ احتياطي الآن</string>
+    <string name="settings_backup_now_desc">بيكتب نسخة جديدة في الفولدر اللي اخترته على طول</string>
+    <string name="settings_backup_now_running">بياخد نسخة…</string>
+    <string name="settings_backup_now_done">النسخة اتحفظت في الفولدر</string>
+    <string name="settings_backup_now_no_folder">اختار فولدر النسخ الاحتياطي الأول</string>
+    <string name="settings_backup_now_failed">النسخة فشلت — شوف الفولدر والمساحة الفاضية</string>
+    <string name="delete_confirm_title">حذف العنصر؟</string>
+    <string name="delete_confirm_body_item">«%1$s» هيتشال من المحفوظات ويروح سلة المحذوفات، ويفضل هناك ٣٠ يوم قبل المسح النهائي.</string>
+    <string name="delete_confirm_title_bulk">حذف %1$d عنصر؟</string>
+    <string name="delete_confirm_body_bulk">هيروحوا سلة المحذوفات ويفضلوا هناك ٣٠ يوم قبل المسح النهائي.</string>
+</resources>
