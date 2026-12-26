@@ -697,6 +697,7 @@ private fun GawayaMainShell(
 
                 SubScreen.Settings -> SettingsScreen(
                     prefs = prefs,
+                    onBackupNow = { cb -> viewModel.backupNow(cb) },
                     storageStats = storageStats,
                     activeReminderCount = activeReminderCount,
                     trashCount = smartCounts.trash,
