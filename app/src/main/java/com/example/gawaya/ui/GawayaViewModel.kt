@@ -16,6 +16,7 @@ import com.example.gawaya.data.ImportPreview
 import com.example.gawaya.data.ImportResult
 import com.example.gawaya.data.ItemType
 import com.example.gawaya.data.RepeatInterval
+import com.example.gawaya.data.SortOrder
 import com.example.gawaya.data.SavedItemEntity
 import com.example.gawaya.data.SearchFilter
 import com.example.gawaya.data.SearchPeriod
@@ -453,6 +454,17 @@ class GawayaViewModel(val repository: GawayaRepository) : ViewModel() {
             repository.setArchivedForIds(listOf(id), archived)
             triggerRefreshSearch()
         }
+    }
+
+    fun setItemPinned(id: Long, pinned: Boolean) {
+        viewModelScope.launch {
+            repository.setPinnedForIds(listOf(id), pinned)
+            triggerRefreshSearch()
+        }
+    }
+
+    fun setSortOrder(order: SortOrder) {
+        viewModelScope.launch { repository.preferences.setSortOrder(order) }
     }
 
     fun setItemVault(id: Long, isVault: Boolean) {
