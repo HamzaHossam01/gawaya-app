@@ -71,6 +71,7 @@ import com.example.gawaya.ai.AiDownloader
 import com.example.gawaya.ai.AiModels
 import com.example.gawaya.bubble.FloatingBubbleService
 import com.example.gawaya.data.AppLanguage
+import com.example.gawaya.data.BackupManager
 import com.example.gawaya.data.AppPrefs
 import com.example.gawaya.data.ImportPreview
 import com.example.gawaya.data.ImportResult
@@ -98,6 +99,9 @@ fun SettingsScreen(
     onQuickTileToggle: (Boolean) -> Unit,
     onWeeklySummaryToggle: (Boolean) -> Unit,
     onAutoBackupFolderPicked: (String?) -> Unit,
+    onBackupNow: ((BackupManager.ManualBackupResult) -> Unit) -> Unit = { cb ->
+        cb(BackupManager.ManualBackupResult.FAILED)
+    },
     onExportBackup: suspend (Uri, String?) -> Unit,
     onCheckEncrypted: suspend (Uri) -> Boolean,
     onPreviewImport: suspend (Uri, String?) -> ImportPreview,
@@ -129,6 +133,7 @@ fun SettingsScreen(
     var showEraseDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var showAiSetup by remember { mutableStateOf(false) }
+    var backupNowRunning by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled())
     }
@@ -575,6 +580,32 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_import),
                     onClick = { importLauncher.launch(arrayOf("*/*")) },
                     testTag = "settings_import_btn"
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.settings_backup_now),
+                    subtitle = if (backupNowRunning) {
+                        stringResource(R.string.settings_backup_now_running)
+                    } else {
+                        stringResource(R.string.settings_backup_now_desc)
+                    },
+                    onClick = {
+                        if (prefs.autoBackupFolderUri == null) {
+                            autoBackupFolderLauncher.launch(null)
+                        } else if (!backupNowRunning) {
+                            backupNowRunning = true
+                            onBackupNow { result ->
+                                backupNowRunning = false
+                                val msgRes = when (result) {
+                                    BackupManager.ManualBackupResult.OK -> R.string.settings_backup_now_done
+                                    BackupManager.ManualBackupResult.NO_FOLDER -> R.string.settings_backup_now_no_folder
+                                    BackupManager.ManualBackupResult.FOLDER_BROKEN -> R.string.settings_auto_backup_needs_permission
+                                    BackupManager.ManualBackupResult.FAILED -> R.string.settings_backup_now_failed
+                                }
+                                Toast.makeText(context, resources.getString(msgRes), Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    },
+                    testTag = "settings_backup_now_btn"
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.settings_auto_backup),
