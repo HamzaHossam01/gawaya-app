@@ -109,6 +109,7 @@ fun ItemDetailScreen(
     var showCollectionDialog by remember { mutableStateOf(false) }
     var showReminderDialog by remember { mutableStateOf(false) }
     var showArchiveConfirm by remember { mutableStateOf(false) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
 
     val collectionName = collections.firstOrNull { it.id == item.collectionId }?.name
     val copiedMsg = stringResource(R.string.detail_copied)
@@ -530,7 +531,7 @@ fun ItemDetailScreen(
                     icon = GawayaIcons.DeleteOutline,
                     label = stringResource(R.string.action_delete),
                     isDanger = true,
-                    onClick = onDelete
+                    onClick = { showDeleteConfirm = true }
                 )
             }
         }
@@ -649,6 +650,46 @@ fun ItemDetailScreen(
                 showReminderDialog = false
             },
             onDismiss = { showReminderDialog = false }
+        )
+    }
+
+    if (showDeleteConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            shape = RoundedCornerShape(14.dp),
+            title = {
+                Text(
+                    text = stringResource(R.string.delete_confirm_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.delete_confirm_body_item, item.title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
+            confirmButton = {
+                GawayaDialogConfirmButton(
+                    text = stringResource(R.string.action_delete),
+                    isDanger = true,
+                    onClick = {
+                        showDeleteConfirm = false
+                        onDelete()
+                    },
+                    modifier = Modifier.testTag("detail_delete_confirm_button")
+                )
+            },
+            dismissButton = {
+                GawayaDialogDismissButton(
+                    text = stringResource(R.string.action_cancel),
+                    onClick = { showDeleteConfirm = false },
+                    modifier = Modifier.testTag("detail_delete_cancel_button")
+                )
+            }
         )
     }
 
