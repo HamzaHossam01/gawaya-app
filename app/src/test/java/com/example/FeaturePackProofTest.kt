@@ -22,6 +22,8 @@ import com.example.gawaya.data.ItemType
 import com.example.gawaya.data.MediaStorage
 import com.example.gawaya.data.OcrHelper
 import com.example.gawaya.data.ReminderType
+import com.example.gawaya.data.SavedItemEntity
+import com.example.gawaya.data.SortOrder
 import com.example.gawaya.data.RepeatInterval
 import com.example.gawaya.quicksave.QuickSaveActivity
 import com.example.gawaya.reminders.SmartReminderHelper
@@ -411,5 +413,58 @@ class FeaturePackProofTest {
             "ACCESS_BACKGROUND_LOCATION must NOT be requested",
             "android.permission.ACCESS_BACKGROUND_LOCATION" in perms
         )
+    }
+
+    // -------------------------------------------------------------------------
+    // Pinned items stay on top of the saved list, and the sort order preference
+    // round-trips through its stored name.
+    // -------------------------------------------------------------------------
+
+    @Test
+    fun proof_pinnedItemSortsToTopOfMainFeed() = runBlocking {
+        val dao = db.savedItemDao()
+        val olderId = dao.insert(
+            SavedItemEntity(
+                type = ItemType.NOTE.name,
+                title = "قديم",
+                content = "قديم",
+                contentHash = "hash-old",
+                createdAt = 1_000L,
+                updatedAt = 1_000L
+            )
+        )
+        dao.insert(
+            SavedItemEntity(
+                type = ItemType.NOTE.name,
+                title = "جديد",
+                content = "جديد",
+                contentHash = "hash-new",
+                createdAt = 2_000L,
+                updatedAt = 2_000L
+            )
+        )
+        assertEquals("جديد", dao.observeMainFeed().first().first().title)
+
+        dao.setPinnedForIds(listOf(olderId), true, 3_000L)
+        assertEquals(
+            "a pinned item must move to the top of the feed",
+            "قديم",
+            dao.observeMainFeed().first().first().title
+        )
+
+        dao.setPinnedForIds(listOf(olderId), false, 4_000L)
+        assertEquals(
+            "unpinning must restore the plain newest-first order",
+            "جديد",
+            dao.observeMainFeed().first().first().title
+        )
+    }
+
+    @Test
+    fun proof_sortOrderParsingFallsBackToNewest() {
+        assertEquals(SortOrder.NEWEST, SortOrder.fromString(null))
+        assertEquals(SortOrder.NEWEST, SortOrder.fromString("nonsense"))
+        assertEquals(SortOrder.OLDEST, SortOrder.fromString("OLDEST"))
+        assertEquals(SortOrder.TITLE, SortOrder.fromString("TITLE"))
     }
 }
