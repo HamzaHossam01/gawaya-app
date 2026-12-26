@@ -32,6 +32,12 @@
     <string name="action_collection">Collection</string>
     <string name="action_reminder">Reminder</string>
     <string name="action_archive">Archive</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="section_pinned">Pinned</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_title_az">Title A-Z</string>
     <string name="action_unarchive">Unarchive</string>
     <string name="action_move_to_vault">Move to Vault</string>
     <string name="action_remove_from_vault">Remove from Vault</string>
