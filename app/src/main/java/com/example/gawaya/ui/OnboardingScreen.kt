@@ -63,13 +63,9 @@ private fun tutorialSteps(): List<TutorialStep> = listOf(
     TutorialStep(GawayaIcons.Search, R.string.tut_search_title, R.string.tut_search_body),
     TutorialStep(GawayaIcons.FolderOpen, R.string.tut_collections_title, R.string.tut_collections_body),
     TutorialStep(GawayaIcons.Lock, R.string.tut_vault_title, R.string.tut_vault_body),
-    TutorialStep(GawayaIcons.QrCode, R.string.tut_cards_title, R.string.tut_cards_body),
     TutorialStep(GawayaIcons.Alarm, R.string.tut_reminders_title, R.string.tut_reminders_body),
     TutorialStep(GawayaIcons.Mic, R.string.tut_voice_title, R.string.tut_voice_body),
-    TutorialStep(GawayaIcons.Tune, R.string.tut_ai_title, R.string.tut_ai_body),
-    TutorialStep(GawayaIcons.OpenInNew, R.string.tut_home_title, R.string.tut_home_body),
-    TutorialStep(GawayaIcons.Archive, R.string.tut_backup_title, R.string.tut_backup_body),
-    TutorialStep(GawayaIcons.CheckCircle, R.string.tut_permissions_title, R.string.tut_permissions_body)
+    TutorialStep(GawayaIcons.Archive, R.string.tut_backup_title, R.string.tut_backup_body)
 )
 
 @Composable
@@ -108,19 +104,7 @@ fun OnboardingScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (page < lastPage) {
-                    TextButton(
-                        onClick = { onStart() },
-                        modifier = Modifier.testTag("tutorial_skip_button")
-                    ) {
-                        Text(
-                            text = stringResource(R.string.tutorial_skip),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                } else {
-                    Spacer(modifier = Modifier.height(48.dp))
-                }
+                Spacer(modifier = Modifier.height(20.dp))
             }
 
             Column(
@@ -161,6 +145,16 @@ fun OnboardingScreen(
                     .fillMaxWidth()
                     .testTag(if (page == lastPage) "onboarding_start_button" else "tutorial_next_button")
             )
+
+            if (page < lastPage) {
+                GawayaSecondaryButton(
+                    text = stringResource(R.string.tutorial_skip_tour),
+                    onClick = { onStart() },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("tutorial_skip_button")
+                )
+            }
 
             if (page > 0) {
                 TextButton(
