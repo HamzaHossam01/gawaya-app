@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -144,6 +145,7 @@ fun SavedScreen(
     val hasActiveFilter = selectedType != null || selectedPeriod != SearchPeriod.ANY || selectedCollectionId != null
     val showFilters = filterRowExpanded || searchQuery.isNotBlank() || hasActiveFilter
     var showCollectionPicker by remember { mutableStateOf(false) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
 
     // Pre-group main feed by date bucket for smooth 5,000-item scrolling.
     // Pinned items always come first under their own header, then the rest by the chosen order.
@@ -240,7 +242,7 @@ fun SavedScreen(
                     )
                 }
                 IconButton(
-                    onClick = onDeleteSelection,
+                    onClick = { showDeleteConfirm = true },
                     modifier = Modifier.testTag("bulk_delete_button")
                 ) {
                     Icon(
@@ -681,6 +683,44 @@ fun SavedScreen(
                 }
             }
         }
+    }
+
+    if (showDeleteConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            shape = RoundedCornerShape(14.dp),
+            title = {
+                Text(
+                    text = stringResource(R.string.delete_confirm_title_bulk, selectedIds.size),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.delete_confirm_body_bulk),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                GawayaDialogConfirmButton(
+                    text = stringResource(R.string.action_delete),
+                    isDanger = true,
+                    onClick = {
+                        showDeleteConfirm = false
+                        onDeleteSelection()
+                    },
+                    modifier = Modifier.testTag("bulk_delete_confirm_button")
+                )
+            },
+            dismissButton = {
+                GawayaDialogDismissButton(
+                    text = stringResource(R.string.action_cancel),
+                    onClick = { showDeleteConfirm = false },
+                    modifier = Modifier.testTag("bulk_delete_cancel_button")
+                )
+            }
+        )
     }
 
     if (showCollectionPicker) {
