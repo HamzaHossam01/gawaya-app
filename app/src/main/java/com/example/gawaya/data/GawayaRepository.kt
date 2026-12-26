@@ -386,6 +386,11 @@ class GawayaRepository(
         itemDao.setVaultForIds(ids, isVault, System.currentTimeMillis())
     }
 
+    suspend fun setPinnedForIds(ids: List<Long>, pinned: Boolean) = withContext(Dispatchers.IO) {
+        if (ids.isEmpty()) return@withContext
+        itemDao.setPinnedForIds(ids, pinned, System.currentTimeMillis())
+    }
+
     suspend fun moveToTrash(ids: List<Long>) = withContext(Dispatchers.IO) {
         if (ids.isEmpty()) return@withContext
         ids.forEach {
