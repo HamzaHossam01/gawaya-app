@@ -17,9 +17,8 @@ appId: com.gawaya.app
     text: "Close app"
     optional: true
 - waitForAnimationToEnd
+- assertVisible: "تخطي الشرح والدخول على طول"
 - takeScreenshot: 01_tutorial_welcome
-- assertVisible: "كل حاجة بتحافظ عليها في مكان واحد"
-- assertVisible: "التالي"
 - tapOn: "التالي"
 - assertVisible: "احفظ أي حاجة في لمستين"
 - takeScreenshot: 02_tutorial_save
@@ -30,19 +29,11 @@ appId: com.gawaya.app
 - tapOn: "التالي"
 - assertVisible: "الحاجات الخاصة، مقفولة"
 - tapOn: "التالي"
-- assertVisible: "الكروت والباركود"
-- tapOn: "التالي"
 - assertVisible: "تذكيرات على مقاس يومك"
 - tapOn: "التالي"
 - assertVisible: "اتكلم، وطلّع مهام"
 - tapOn: "التالي"
-- assertVisible: "ذكاء اصطناعي جوه جهازك"
-- tapOn: "التالي"
-- assertVisible: "على الشاشة الرئيسية"
-- tapOn: "التالي"
 - assertVisible: "بياناتك ملكك"
-- tapOn: "التالي"
-- assertVisible: "إذنين بس، ومفيش أكتر"
 - tapOn: "التالي"
 - assertVisible: "كل حاجة جاهزة"
 - takeScreenshot: 03_tutorial_ready
@@ -102,6 +93,15 @@ appId: com.gawaya.app
 - assertVisible: "نسخ"
 - tapOn: "نسخ"
 - takeScreenshot: 31_detail_copied
+- tapOn:
+    id: "detail_archive_button"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "أرشفة العنصر؟"
+- takeScreenshot: 31b_archive_confirm
+- tapOn: "إلغاء"
+- waitForAnimationToEnd
+- assertVisible: "نسخ"
 - tapOn: "تذكير"
 - waitForAnimationToEnd
 - assertVisible: "ضبط تذكير"
@@ -222,6 +222,18 @@ appId: com.gawaya.app
 - tapOn: "تلقائي"
 - waitForAnimationToEnd
 - takeScreenshot: 83_theme_system
+- scrollUntilVisible:
+    element:
+      text: "الذكاء الاصطناعي على الجهاز"
+    direction: DOWN
+- takeScreenshot: 84_settings_ai_row
+- tapOn: "الذكاء الاصطناعي على الجهاز"
+- waitForAnimationToEnd
+- assertVisible: "Whisper Small"
+- assertVisible: "Qwen3 0.6B"
+- takeScreenshot: 85_settings_ai_dialog
+- tapOn: "إغلاق"
+- waitForAnimationToEnd
 
 # @flow 10_settings_vault_delay
 appId: com.gawaya.app
