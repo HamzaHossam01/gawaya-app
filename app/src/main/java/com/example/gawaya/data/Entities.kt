@@ -45,6 +45,7 @@ data class SavedItemEntity(
     val collectionId: Long? = null,
     val isVault: Boolean = false,
     val isArchived: Boolean = false,
+    val isPinned: Boolean = false,
     val reminderAt: Long? = null,
     val reminderRepeat: String = RepeatInterval.NONE.name,
     val reminderType: String = ReminderType.TIME.name,
