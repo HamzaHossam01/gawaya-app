@@ -448,4 +448,12 @@
     <string name="action_to_secret_vault">Secret vault</string>
     <string name="action_to_personal_folder">Personal folder</string>
     <string name="detail_moved_to_folder">Moved to the personal folder</string>
+    <string name="settings_ai_section">Artificial intelligence</string>
+    <string name="settings_ai_title">On-device AI</string>
+    <string name="settings_ai_state_ready">Ready and running on your device</string>
+    <string name="settings_ai_state_downloading">Downloading… %1$d%%</string>
+    <string name="settings_ai_state_off">Not set up yet - one-time download (%1$s)</string>
+    <string name="archive_confirm_title">Archive this item?</string>
+    <string name="archive_confirm_body">It leaves your list and stays in the archive. You can bring it back any time.</string>
+    <string name="tutorial_skip_tour">Skip the tour and go in</string>
 </resources>
