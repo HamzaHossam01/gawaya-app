@@ -462,4 +462,8 @@
     <string name="settings_backup_now_done">Backup saved to your folder</string>
     <string name="settings_backup_now_no_folder">Pick a backup folder first</string>
     <string name="settings_backup_now_failed">Backup failed - check the folder and free space</string>
+    <string name="delete_confirm_title">Delete this item?</string>
+    <string name="delete_confirm_body_item">&quot;%1$s&quot; goes to the trash and stays there for 30 days before it is erased for good.</string>
+    <string name="delete_confirm_title_bulk">Delete %1$d items?</string>
+    <string name="delete_confirm_body_bulk">They go to the trash and stay there for 30 days before they are erased for good.</string>
 </resources>
