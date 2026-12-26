@@ -14,7 +14,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         CollectionEntity::class,
         CardEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class GawayaDatabase : RoomDatabase() {
@@ -69,6 +69,14 @@ abstract class GawayaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE saved_items ADD COLUMN isPinned INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
+
         @Volatile
         private var instance: GawayaDatabase? = null
 
@@ -79,7 +87,7 @@ abstract class GawayaDatabase : RoomDatabase() {
                     GawayaDatabase::class.java,
                     DB_NAME
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                     .also { instance = it }
             }
