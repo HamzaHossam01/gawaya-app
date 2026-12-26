@@ -302,6 +302,8 @@ appId: com.gawaya.app
 - scroll
 - waitForAnimationToEnd
 - takeScreenshot: 100_backup_section
+- assertVisible: "نسخ احتياطي الآن"
+- takeScreenshot: 100b_backup_now_row
 - tapOn: ".*تصدير.*"
 - waitForAnimationToEnd
 - takeScreenshot: 101_export_picker
