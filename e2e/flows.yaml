@@ -489,3 +489,28 @@ appId: com.gawaya.app
 - launchApp
 - waitForAnimationToEnd
 - takeScreenshot: 142_app_bar
+
+# @flow 27_pin_and_sort
+# Pinning an item to the top of the saved list, and switching the list order.
+appId: com.gawaya.app
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "ملاحظة من الإيموليتر"
+- waitForAnimationToEnd
+- tapOn: "تثبيت"
+- waitForAnimationToEnd
+- takeScreenshot: 150_detail_pinned
+- tapOn: "رجوع"
+- waitForAnimationToEnd
+- takeScreenshot: 151_pinned_section
+- assertVisible: "مثبتة"
+- tapOn: "تصفية"
+- waitForAnimationToEnd
+- takeScreenshot: 152_sort_chips
+- tapOn: "أبجدي (أ-ي)"
+- waitForAnimationToEnd
+- takeScreenshot: 153_sort_az
+- tapOn: "الأحدث أولاً"
+- waitForAnimationToEnd
+- takeScreenshot: 154_sort_newest
