@@ -63,6 +63,7 @@ import com.example.gawaya.data.DailyHelpers
 import com.example.gawaya.data.DateBucket
 import com.example.gawaya.data.ItemType
 import com.example.gawaya.data.SavedItemEntity
+import com.example.gawaya.data.SortOrder
 import com.example.gawaya.data.SearchPeriod
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -76,6 +77,8 @@ private sealed interface FeedRow {
 @Composable
 fun SavedScreen(
     mainItems: List<SavedItemEntity>,
+    sortOrder: SortOrder = SortOrder.NEWEST,
+    onSortOrderChange: (SortOrder) -> Unit = {},
     searchResults: List<SavedItemEntity>,
     isSearching: Boolean,
     searchQuery: String,
@@ -142,21 +145,36 @@ fun SavedScreen(
     val showFilters = filterRowExpanded || searchQuery.isNotBlank() || hasActiveFilter
     var showCollectionPicker by remember { mutableStateOf(false) }
 
-    // Pre-group main feed by date bucket for smooth 5,000-item scrolling
-    val groupedRows = remember(mainItems) {
+    // Pre-group main feed by date bucket for smooth 5,000-item scrolling.
+    // Pinned items always come first under their own header, then the rest by the chosen order.
+    val groupedRows = remember(mainItems, sortOrder) {
         if (mainItems.isEmpty()) {
             emptyList()
         } else {
             val now = System.currentTimeMillis()
-            val out = ArrayList<FeedRow>(mainItems.size + 4)
-            var lastBucket: DateBucket? = null
-            for (item in mainItems) {
-                val bucket = dateBucketFor(item.createdAt, now)
-                if (bucket != lastBucket) {
-                    out.add(FeedRow.Header(bucket))
-                    lastBucket = bucket
+            val out = ArrayList<FeedRow>(mainItems.size + 6)
+            val pinned = mainItems.filter { it.isPinned }
+            if (pinned.isNotEmpty()) {
+                out.add(FeedRow.Header(DateBucket.PINNED))
+                pinned.forEach { out.add(FeedRow.Entry(it)) }
+            }
+            val rest = mainItems.filterNot { it.isPinned }
+            if (sortOrder == SortOrder.TITLE) {
+                // Alphabetical order has no meaningful day sections, so no date headers.
+                rest.sortedWith(
+                    compareBy(String.CASE_INSENSITIVE_ORDER) { it.title.ifBlank { it.content } }
+                ).forEach { out.add(FeedRow.Entry(it)) }
+            } else {
+                val ordered = if (sortOrder == SortOrder.OLDEST) rest.sortedBy { it.createdAt } else rest
+                var lastBucket: DateBucket? = null
+                for (item in ordered) {
+                    val bucket = dateBucketFor(item.createdAt, now)
+                    if (bucket != lastBucket) {
+                        out.add(FeedRow.Header(bucket))
+                        lastBucket = bucket
+                    }
+                    out.add(FeedRow.Entry(item))
                 }
-                out.add(FeedRow.Entry(item))
             }
             out
         }
@@ -418,6 +436,22 @@ fun SavedScreen(
                             label = stringResource(labelRes),
                             selected = selectedPeriod == period,
                             onClick = { onPeriodSelected(period) }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    SortOrder.entries.forEach { order ->
+                        FilterChipItem(
+                            label = stringResource(order.labelRes()),
+                            selected = sortOrder == order,
+                            onClick = { onSortOrderChange(order) }
                         )
                     }
                 }
