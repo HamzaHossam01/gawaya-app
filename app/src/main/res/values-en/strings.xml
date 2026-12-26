@@ -414,7 +414,7 @@
     <string name="tutorial_back">Back</string>
     <string name="tutorial_start">Start</string>
     <string name="tutorial_done">Done</string>
-    <string name="tutorial_step">%1$d / %2$d</string>
+    <string name="tutorial_step">%1$d of %2$d</string>
 
     <string name="tut_welcome_title">Everything you keep, in one place</string>
     <string name="tut_welcome_body">Notes, links, photos, files, cards and passwords, all inside this app. No account, no cloud, and nothing leaves your phone.</string>
